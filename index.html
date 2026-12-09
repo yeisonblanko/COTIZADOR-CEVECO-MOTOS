@@ -402,16 +402,16 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Marca del Archivo</label>
-              <input type="text" id="importBrandInput" value="CHALLENGER" placeholder="Ej: CHALLENGER, LG, HACEB..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold uppercase focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              <input type="text" id="importBrandInput" value="" oninput="syncPendingBrandAndCategory()" placeholder="Ej: SUZUKI, CHALLENGER, LG, HACEB..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold uppercase focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Categoría por Defecto</label>
-              <select id="importCategorySelect" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              <select id="importCategorySelect" onchange="syncPendingBrandAndCategory()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <option value="Motos">Motos</option>
                 <option value="Televisores">Televisores</option>
                 <option value="Neveras y Congeladores">Neveras y Congeladores</option>
                 <option value="Lavadoras">Lavadoras</option>
                 <option value="Estufas y Hogar">Estufas y Hogar</option>
-                <option value="Motos">Motos</option>
                 <option value="Colchones y Muebles">Colchones y Muebles</option>
                 <option value="Herramientas y Audio">Herramientas y Audio</option>
               </select>
@@ -461,8 +461,10 @@
               <table class="w-full text-xs text-left">
                 <thead class="bg-slate-100 font-bold text-slate-600 sticky top-0">
                   <tr>
-                    <th class="px-3 py-2 w-48">Col 1 · Ref Exacta PDF</th>
+                    <th class="px-3 py-2 w-40">Col 1 · Ref Exacta PDF</th>
                     <th class="px-3 py-2">Col 2 · Detalle</th>
+                    <th class="px-3 py-2 w-28">Marca</th>
+                    <th class="px-3 py-2 w-32">Categoría</th>
                     <th class="px-3 py-2 text-right">Col 3 · Contado</th>
                     <th class="px-3 py-2 text-right">Col 4 · Promoción</th>
                   </tr>
@@ -1788,13 +1790,20 @@
 
       currentUploadedFileName = file.name;
 
+      const brandInput = document.getElementById('importBrandInput');
+      const catSelect = document.getElementById('importCategorySelect');
       const upperName = file.name.toUpperCase();
-      const knownBrands = ['CHALLENGER', 'COMODISIMOS', 'KALLEY', 'EINHELL', 'HACEB', 'HONDA', 'HYUNDAI', 'INDUCOL', 'INVAL', 'LG', 'SAMSUNG', 'WHIRLPOOL', 'MABE', 'YAMAHA', 'BAJAJ', 'AKT'];
-      for (const b of knownBrands) {
-        if (upperName.includes(b)) {
-          document.getElementById('importBrandInput').value = b;
-          break;
+      const knownBrands = ['SUZUKI', 'CHALLENGER', 'COMODISIMOS', 'KALLEY', 'EINHELL', 'HACEB', 'HONDA', 'HYUNDAI', 'INDUCOL', 'INVAL', 'LG', 'SAMSUNG', 'WHIRLPOOL', 'MABE', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'];
+      if (!brandInput.value.trim()) {
+        for (const b of knownBrands) {
+          if (upperName.includes(b)) {
+            brandInput.value = b;
+            break;
+          }
         }
+      }
+      if (['SUZUKI', 'HONDA', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'].includes(brandInput.value.trim().toUpperCase())) {
+        catSelect.value = 'Motos';
       }
 
       if (file.name.toLowerCase().endsWith('.pdf')) {
@@ -1970,12 +1979,20 @@
 
         let detectedCat = defaultCategory;
         const dUp = detalle.toUpperCase();
-        if (dUp.includes('TELEVISOR') || dUp.includes('TV ') || dUp.includes('QLED') || dUp.includes('PROYECTOR')) detectedCat = 'Televisores';
-        else if (dUp.includes('NEVERA') || dUp.includes('CONGELADOR') || dUp.includes('NEVECON') || dUp.includes('MINIBAR') || dUp.includes('VITRINA')) detectedCat = 'Neveras y Congeladores';
-        else if (dUp.includes('LAVADORA') || dUp.includes('SECADORA')) detectedCat = 'Lavadoras';
-        else if (dUp.includes('ESTUFA') || dUp.includes('CAMPANA') || dUp.includes('CUBIERTA') || dUp.includes('CALENTADOR') || dUp.includes('MICROONDAS') || dUp.includes('AIRE')) detectedCat = 'Estufas y Hogar';
-        else if (dUp.includes('MOTOCICLETA') || dUp.includes('HONDA') || dUp.includes('SCOOTER')) detectedCat = 'Motos';
-        else if (dUp.includes('COLCHON') || dUp.includes('COLCHÓN') || dUp.includes('ARMARIO') || dUp.includes('CAMA')) detectedCat = 'Colchones y Muebles';
+        const motoBrands = ['SUZUKI', 'HONDA', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'];
+        if (defaultCategory === 'Motos' || motoBrands.includes(brand) || dUp.includes('MOTOCICLETA') || dUp.includes('SCOOTER') || dUp.includes('VSTROM') || dUp.includes('V-STROM') || dUp.includes('GIXXER') || dUp.includes('GSX')) {
+          detectedCat = 'Motos';
+        } else if (dUp.includes('TELEVISOR') || dUp.includes('TV ') || dUp.includes('QLED') || dUp.includes('PROYECTOR')) {
+          detectedCat = 'Televisores';
+        } else if (dUp.includes('NEVERA') || dUp.includes('CONGELADOR') || dUp.includes('NEVECON') || dUp.includes('MINIBAR') || dUp.includes('VITRINA')) {
+          detectedCat = 'Neveras y Congeladores';
+        } else if (dUp.includes('LAVADORA') || dUp.includes('SECADORA')) {
+          detectedCat = 'Lavadoras';
+        } else if (dUp.includes('ESTUFA') || dUp.includes('CAMPANA') || dUp.includes('CUBIERTA') || dUp.includes('CALENTADOR') || dUp.includes('MICROONDAS') || dUp.includes('AIRE')) {
+          detectedCat = 'Estufas y Hogar';
+        } else if (dUp.includes('COLCHON') || dUp.includes('COLCHÓN') || dUp.includes('ARMARIO') || dUp.includes('CAMA')) {
+          detectedCat = 'Colchones y Muebles';
+        }
 
         parsedItems.push({
           id: `imp-${Date.now()}-${parsedItems.length}`,
@@ -1992,7 +2009,6 @@
       pendingImportList = parsedItems;
       const previewSection = document.getElementById('previewSection');
       const previewCount = document.getElementById('previewCount');
-      const previewBody = document.getElementById('previewTableBody');
 
       if (parsedItems.length === 0) {
         previewSection.classList.add('hidden');
@@ -2001,7 +2017,16 @@
       }
 
       previewCount.textContent = parsedItems.length;
-      previewBody.innerHTML = parsedItems.map((item, idx) => `
+      renderPreviewTable();
+
+      previewSection.classList.remove('hidden');
+      showToast(`${parsedItems.length} productos detectados listos para guardar`, 'success');
+    }
+
+    function renderPreviewTable() {
+      const previewBody = document.getElementById('previewTableBody');
+      if (!previewBody) return;
+      previewBody.innerHTML = pendingImportList.map((item, idx) => `
         <tr>
           <td class="px-2 py-1.5">
             <input type="text" value="${escapeHtml(item.ref)}" onchange="updatePendingItem(${idx}, 'ref', this.value)" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded font-mono font-bold text-slate-800 text-xs">
@@ -2009,13 +2034,28 @@
           <td class="px-2 py-1.5">
             <input type="text" value="${escapeHtml(item.detalle)}" onchange="updatePendingItem(${idx}, 'detalle', this.value)" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded text-slate-700 text-xs">
           </td>
+          <td class="px-2 py-1.5">
+            <input type="text" value="${escapeHtml(item.marca)}" onchange="updatePendingItem(${idx}, 'marca', this.value.toUpperCase())" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded font-bold uppercase text-slate-800 text-xs">
+          </td>
+          <td class="px-2 py-1.5">
+            <input type="text" value="${escapeHtml(item.categoria)}" onchange="updatePendingItem(${idx}, 'categoria', this.value)" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded text-slate-700 text-xs">
+          </td>
           <td class="px-2 py-1.5 text-right font-semibold">${formatCOP(item.contado)}</td>
           <td class="px-2 py-1.5 text-right font-bold text-emerald-700">${formatCOP(item.promocion)}</td>
         </tr>
       `).join('');
+    }
 
-      previewSection.classList.remove('hidden');
-      showToast(`${parsedItems.length} productos detectados listos para guardar`, 'success');
+    function syncPendingBrandAndCategory() {
+      if (pendingImportList.length === 0) return;
+      const brandVal = (document.getElementById('importBrandInput').value || '').trim().toUpperCase();
+      const catVal = document.getElementById('importCategorySelect').value;
+      pendingImportList = pendingImportList.map(item => ({
+        ...item,
+        marca: brandVal || item.marca,
+        categoria: catVal || item.categoria
+      }));
+      renderPreviewTable();
     }
 
     function updatePendingItem(index, field, value) {
@@ -2028,13 +2068,20 @@
       if (pendingImportList.length === 0) return;
 
       const brand = (document.getElementById('importBrandInput').value || 'GENERAL').trim().toUpperCase();
+      const defaultCat = document.getElementById('importCategorySelect').value;
       const replaceBrand = document.getElementById('replaceBrandCheckbox').checked;
 
-      if (replaceBrand) {
+      if (replaceBrand && brand) {
         products = products.filter(p => p.marca.toUpperCase() !== brand);
       }
 
-      for (const newItem of pendingImportList) {
+      for (const rawItem of pendingImportList) {
+        const finalBrand = (brand && brand !== 'GENERAL') ? brand : (rawItem.marca || 'GENERAL').toUpperCase();
+        const newItem = {
+          ...rawItem,
+          marca: finalBrand,
+          categoria: rawItem.categoria || defaultCat
+        };
         const existingIdx = products.findIndex(
           p => p.marca.toUpperCase() === newItem.marca.toUpperCase() && p.ref.toUpperCase() === newItem.ref.toUpperCase()
         );
@@ -2048,7 +2095,7 @@
       saveProducts();
       populateFilters();
       populateDeleteTargets();
-      selectedBrand = brand;
+      selectedBrand = brand || 'TODAS';
       populateFilters();
       renderProducts();
 
