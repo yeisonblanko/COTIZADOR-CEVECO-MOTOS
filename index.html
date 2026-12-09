@@ -918,6 +918,7 @@
     let pendingImportList = [];
     let currentUploadedFileName = '';
     let deleteConfirmArmed = false;
+    let customDownPayments = {}; // Mapa { [productId]: montoInicialPersonalizado }
 
     const DEFAULT_CLOUD_CONFIG = {
       apiKey: 'AIzaSyBBLq5XtPuJX_nHRLHqMrmiARdbXs484Ls',
@@ -938,57 +939,89 @@
     }
 
     /**
-     * Calcula la financiación exacta sobre el Precio Contado (Columna 3):
-     * - Inicial = 25% del precio contado
-     * - Saldo a financiar = 75% del precio contado
-     * - Cuota mensual = (Saldo / 1000) * factor[meses]
+     * Redondea cualquier valor al siguiente millar superior (ej: 231.400 -> 232.000).
      */
-    function calculateFinancing(contadoPrice, months) {
+    function roundUpToNextThousand(value) {
+      if (value <= 0) return 0;
+      return Math.ceil(value / 1000) * 1000;
+    }
+
+    /**
+     * Calcula la financiación exacta sobre el Precio Base Contado (Columna 3):
+     * - Si el usuario no ha editado la inicial, usa el 25% establecido.
+     * - Si editó la inicial, usa ese monto y calcula el saldo restante.
+     * - Cuota mensual = ((Saldo / 1000) * factor[meses]) aproximada al siguiente millar.
+     */
+    function calculateFinancing(contadoPrice, months, customInitial = null) {
       const factor = FINANCING_FACTORS[months] || FINANCING_FACTORS[12];
-      const downPayment = Math.round(contadoPrice * DOWN_PAYMENT_RATE);
-      const financedBalance = contadoPrice - downPayment;
-      const monthlyInstallment = Math.round((financedBalance / 1000) * factor);
+      const defaultDownPayment = Math.round(contadoPrice * DOWN_PAYMENT_RATE);
+      const hasCustom = customInitial !== null && !isNaN(customInitial) && customInitial >= 0;
+      const downPayment = hasCustom ? Math.min(Math.round(customInitial), contadoPrice) : defaultDownPayment;
+      const financedBalance = Math.max(0, contadoPrice - downPayment);
+      const rawInstallment = (financedBalance / 1000) * factor;
+      const monthlyInstallment = roundUpToNextThousand(rawInstallment);
       return {
         months,
         factor,
+        defaultDownPayment,
         downPayment,
+        isCustomDownPayment: hasCustom && downPayment !== defaultDownPayment,
         financedBalance,
         monthlyInstallment
       };
     }
 
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const colors = {
-        success: 'bg-emerald-600 text-white',
-        error: 'bg-rose-600 text-white',
-        info: 'bg-slate-900 text-white'
-      };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
-      toast.innerHTML = `<span>${message}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(10px)';
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
+    function updateCustomDownPayment(productId, rawValue, rerender = true) {
+      const cleaned = String(rawValue || '').replace(/[^0-9]/g, '');
+      if (cleaned === '') {
+        delete customDownPayments[productId];
+      } else {
+        customDownPayments[productId] = parseInt(cleaned, 10);
+      }
+      if (rerender) {
+        renderProducts();
+      }
+    }
+
+    function resetCustomDownPayment(productId, rerender = true) {
+      delete customDownPayments[productId];
+      if (rerender) {
+        renderProducts();
+      }
     }
 
     // =========================================================================
     // 5. PERSISTENCIA EN LA NUBE (FIREBASE FIRESTORE) + RESPALDO LOCAL
     // =========================================================================
-    // Colección y documento 100% independientes del cotizador de Inicial 20%
+    const STORAGE_KEY = 'ceveco_cotizador_25_catalog_v1';
+    const BRANDING_KEY = 'ceveco_branding_25_v1';
+    const CLOUD_CFG_KEY = 'ceveco_firebase_cfg_v1';
     const CLOUD_COLLECTION = 'ceveco_public';
     const CLOUD_DOC_ID = 'catalog_25';
-    const STORAGE_KEY = 'ceveco_cotizador_catalog_25_indep_v1';
-    const BRANDING_KEY = 'ceveco_branding_25_v1';
-    const CLOUD_CFG_KEY = 'ceveco_firebase_cfg_25_v1';
 
     let brandingConfig = {
       companyName: 'CEVECO',
       logoData: ''
     };
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
 
     function applyBrandingUI() {
       const name = brandingConfig.companyName || 'CEVECO';
@@ -1373,7 +1406,8 @@
         grid.classList.add('hidden');
         tableWrapper.classList.remove('hidden');
         tableBody.innerHTML = filtered.map(product => {
-          const fin = calculateFinancing(product.contado, selectedMonths);
+          const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
+          const fin = calculateFinancing(product.contado, selectedMonths, customIni);
           return `
             <tr class="hover:bg-sky-50/60 transition">
               <td class="px-4 py-3 align-top">
@@ -1386,9 +1420,21 @@
                 ${escapeHtml(product.detalle)}
               </td>
               <td class="px-4 py-3 align-top text-right">
-                <div class="text-xs font-semibold text-slate-500">Contado: <strong class="text-slate-800">${formatCOP(product.contado)}</strong></div>
+                <div class="text-xs font-semibold text-slate-500">Precio Lista Base: <strong class="text-slate-800">${formatCOP(product.contado)}</strong></div>
+                <div class="mt-1 flex items-center justify-end gap-1">
+                  <span class="text-[10px] text-slate-500 font-semibold">${fin.isCustomDownPayment ? 'Ini. Editada:' : 'Ini. 25%:'}</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    value="${fin.downPayment}"
+                    onchange="updateCustomDownPayment('${product.id}', this.value)"
+                    title="Edita la cuota inicial para recalcular la cuota"
+                    class="w-24 px-1.5 py-0.5 text-right text-xs font-bold bg-white border ${fin.isCustomDownPayment ? 'border-amber-400 text-amber-800' : 'border-slate-300 text-slate-800'} rounded focus:outline-none focus:ring-1 focus:ring-sky-500"
+                  />
+                  ${fin.isCustomDownPayment ? `<button onclick="resetCustomDownPayment('${product.id}')" title="Volver al 25%" class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">25%</button>` : ''}
+                </div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Saldo a financiar: <strong class="text-slate-700">${formatCOP(fin.financedBalance)}</strong></div>
                 <div class="text-sm font-extrabold text-sky-700 mt-0.5">${formatCOP(fin.monthlyInstallment)}<span class="text-[11px] font-normal text-slate-500"> /mes</span></div>
-                <div class="text-[10px] text-slate-500">Ini 25%: ${formatCOP(fin.downPayment)}</div>
               </td>
               <td class="px-4 py-3 align-top text-right">
                 <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-extrabold text-sm">
@@ -1419,7 +1465,8 @@
       grid.classList.remove('hidden');
 
       grid.innerHTML = filtered.map(product => {
-        const fin = calculateFinancing(product.contado, selectedMonths);
+        const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
+        const fin = calculateFinancing(product.contado, selectedMonths, customIni);
         const savings = product.contado - product.promocion;
 
         return `
@@ -1463,22 +1510,40 @@
                 ` : ''}
               </div>
 
-              <!-- Columna 3: Crédito con Inicial 25% y Cuotas -->
+              <!-- Columna 3: Crédito con Inicial Editable (25% por defecto) y Cuotas -->
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="text-slate-500 font-medium">Base Contado (Crédito):</span>
-                  <span class="font-bold text-slate-700">${formatCOP(product.contado)}</span>
+                <div class="flex items-center justify-between text-xs bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/80">
+                  <span class="text-slate-600 font-semibold">Precio Lista (Base Crédito):</span>
+                  <span class="font-extrabold text-slate-900">${formatCOP(product.contado)}</span>
                 </div>
-                <div class="flex items-center justify-between text-xs">
-                  <span class="text-slate-500 font-medium">Cuota Inicial (25%):</span>
-                  <span class="font-bold text-slate-800">${formatCOP(fin.downPayment)}</span>
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <label for="ini-input-${product.id}" class="text-slate-600 font-semibold flex items-center gap-1">
+                    <span>${fin.isCustomDownPayment ? 'Cuota Inicial (Editada):' : 'Cuota Inicial (25%):'}</span>
+                  </label>
+                  <div class="flex items-center gap-1">
+                    <span class="text-slate-400 font-bold">$</span>
+                    <input
+                      id="ini-input-${product.id}"
+                      type="text"
+                      inputmode="numeric"
+                      value="${fin.downPayment.toLocaleString('es-CO')}"
+                      onchange="updateCustomDownPayment('${product.id}', this.value)"
+                      title="Puedes editar el valor de la cuota inicial"
+                      class="w-28 px-2 py-1 text-right font-extrabold text-xs rounded-lg border ${fin.isCustomDownPayment ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-300 text-slate-900'} focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    />
+                    ${fin.isCustomDownPayment ? `
+                      <button type="button" onclick="resetCustomDownPayment('${product.id}')" title="Restaurar inicial del 25%" class="px-1.5 py-1 rounded-md bg-amber-200 hover:bg-amber-300 text-amber-900 text-[10px] font-extrabold transition">
+                        25%
+                      </button>
+                    ` : ''}
+                  </div>
                 </div>
                 <div class="pt-2 border-t border-slate-200 flex items-baseline justify-between">
                   <div>
                     <span class="block text-[11px] font-bold uppercase text-sky-700">
                       ${selectedMonths} Cuotas de
                     </span>
-                    <span class="text-[10px] text-slate-400">Saldo (75%): ${formatCOP(fin.financedBalance)}</span>
+                    <span class="text-[11px] font-semibold text-slate-600">Saldo a financiar: <strong>${formatCOP(fin.financedBalance)}</strong></span>
                   </div>
                   <span class="text-lg font-extrabold text-sky-700">
                     ${formatCOP(fin.monthlyInstallment)}<span class="text-xs font-semibold text-sky-600">/mes</span>
@@ -1573,23 +1638,41 @@
     // =========================================================================
     // 9. MODAL DE DETALLE (TABLA COMPLETA DE 3 A 18 CUOTAS) Y COPIAR COTIZACIÓN
     // =========================================================================
-    function openDetailModal(productId) {
+    let currentModalProductId = null;
+
+    function renderDetailModalContent(productId) {
       const product = products.find(p => p.id === productId);
       if (!product) return;
 
-      const baseFin = calculateFinancing(product.contado, selectedMonths);
+      const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
+      const baseFin = calculateFinancing(product.contado, selectedMonths, customIni);
+
       document.getElementById('modalBrandBadge').textContent = product.marca;
       document.getElementById('modalRefBadge').textContent = `REF: ${product.ref}`;
       document.getElementById('modalProductTitle').textContent = product.detalle;
       document.getElementById('modalPromoPrice').textContent = formatCOP(product.promocion);
       document.getElementById('modalBasePrice').textContent = formatCOP(product.contado);
-      document.getElementById('modalDownPayment').textContent = formatCOP(baseFin.downPayment);
-      document.getElementById('modalFinancedBalance').textContent = `Saldo a financiar (75%): ${formatCOP(baseFin.financedBalance)}`;
+
+      const modalDownContainer = document.getElementById('modalDownPayment');
+      modalDownContainer.innerHTML = `
+        <div class="flex items-center gap-1 mt-0.5">
+          <span class="text-sm font-bold text-sky-700">$</span>
+          <input
+            type="text"
+            inputmode="numeric"
+            value="${baseFin.downPayment.toLocaleString('es-CO')}"
+            onchange="handleModalDownPaymentChange('${product.id}', this.value)"
+            class="w-full px-2 py-0.5 text-base font-extrabold text-sky-900 bg-white border border-sky-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+          ${baseFin.isCustomDownPayment ? `<button type="button" onclick="handleModalDownPaymentReset('${product.id}')" class="px-1.5 py-1 rounded bg-amber-200 text-amber-900 text-[10px] font-bold shrink-0">25%</button>` : ''}
+        </div>
+      `;
+      document.getElementById('modalFinancedBalance').textContent = `Saldo a financiar: ${formatCOP(baseFin.financedBalance)}`;
 
       const tbody = document.getElementById('modalInstallmentsTable');
       let rowsHtml = '';
       for (let m = 3; m <= 18; m++) {
-        const calc = calculateFinancing(product.contado, m);
+        const calc = calculateFinancing(product.contado, m, customIni);
         const isCurrent = m === selectedMonths;
         rowsHtml += `
           <tr class="${isCurrent ? 'bg-sky-50 font-bold' : 'hover:bg-slate-50'}">
@@ -1607,10 +1690,26 @@
         `;
       }
       tbody.innerHTML = rowsHtml;
+    }
+
+    function handleModalDownPaymentChange(productId, rawValue) {
+      updateCustomDownPayment(productId, rawValue, true);
+      renderDetailModalContent(productId);
+    }
+
+    function handleModalDownPaymentReset(productId) {
+      resetCustomDownPayment(productId, true);
+      renderDetailModalContent(productId);
+    }
+
+    function openDetailModal(productId) {
+      currentModalProductId = productId;
+      renderDetailModalContent(productId);
       document.getElementById('detailModal').classList.remove('hidden');
     }
 
     function closeDetailModal() {
+      currentModalProductId = null;
       document.getElementById('detailModal').classList.add('hidden');
     }
 
@@ -1619,21 +1718,24 @@
       if (!product) return;
 
       const months = customMonths || selectedMonths;
-      const fin = calculateFinancing(product.contado, months);
+      const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
+      const fin = calculateFinancing(product.contado, months, customIni);
       const companyTitle = (brandingConfig.companyName || 'CEVECO').toUpperCase();
+      const iniLabel = fin.isCustomDownPayment ? 'Cuota Inicial' : 'Cuota Inicial (25%)';
 
       const text = [
         `*COTIZACIÓN ${companyTitle} - ${product.marca}*`,
         `• *Ref:* ${product.ref}`,
         `• *Producto:* ${product.detalle}`,
         `• *Precio Especial Contado:* ${formatCOP(product.promocion)}`,
-        `• *Plan Crédito (${months} meses - Inicial 25%):*`,
-        `   - Precio Base Crédito: ${formatCOP(product.contado)}`,
-        `   - Cuota Inicial (25%): ${formatCOP(fin.downPayment)}`,
+        `• *Plan Crédito (${months} meses):*`,
+        `   - Precio Lista Financiado: ${formatCOP(product.contado)}`,
+        `   - ${iniLabel}: ${formatCOP(fin.downPayment)}`,
+        `   - Saldo a Financiar: ${formatCOP(fin.financedBalance)}`,
         `   - *${months} cuotas mensuales de: ${formatCOP(fin.monthlyInstallment)}*`
       ].join('\n');
 
-      copyToClipboard(text, `Cotización de ${product.ref} (${months} cuotas, ini 25%) copiada para WhatsApp`);
+      copyToClipboard(text, `Cotización de ${product.ref} (${months} cuotas) copiada para WhatsApp`);
     }
 
     function copyToClipboard(text, successMsg) {
