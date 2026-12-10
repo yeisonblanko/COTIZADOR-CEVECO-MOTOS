@@ -27,8 +27,11 @@
           },
           colors: {
             ceveco: {
-              dark: '#0B1F3A',
-              navy: '#122E54',
+              dark: '#0A192F',
+              navy: '#102A4C',
+              red: '#D91E2A',
+              crimson: '#B91C1C',
+              gold: '#F59E0B',
               blue: '#0284C7',
               cyan: '#06B6D4',
               emerald: '#10B981',
@@ -42,7 +45,7 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #F1F5F9;
+      background-color: #F4F6F9;
       color: #0F172A;
     }
     .no-scrollbar::-webkit-scrollbar {
@@ -58,10 +61,10 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: #0284C7;
+      background: #D91E2A;
       cursor: pointer;
       border: 3px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.45);
+      box-shadow: 0 2px 8px rgba(217, 30, 42, 0.5);
       transition: transform 0.15s ease;
     }
     input[type="range"]::-webkit-slider-thumb:hover {
@@ -70,61 +73,68 @@
     input[type="range"]::-webkit-slider-runnable-track {
       height: 8px;
       border-radius: 999px;
-      background: #CBD5E1;
+      background: rgba(255, 255, 255, 0.25);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-sky-900">
+<body class="min-h-screen flex flex-col antialiased selection:bg-rose-200 selection:text-rose-950">
 
   <!-- TOAST / NOTIFICACIONES NO INTRUSIVAS -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- BARRA SUPERIOR DE NAVEGACIÓN -->
-  <header class="bg-ceveco-dark text-white sticky top-0 z-30 shadow-lg border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+  <!-- BARRA SUPERIOR DE NAVEGACIÓN (IDENTIDAD CORPORATIVA CEVECO) -->
+  <header class="bg-gradient-to-r from-ceveco-dark via-ceveco-navy to-ceveco-dark text-white sticky top-0 z-30 shadow-xl border-b-2 border-ceveco-red">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <!-- Identidad / Logo -->
-        <div class="flex items-center gap-3">
-          <div id="headerLogoContainer" onclick="openAdminModal('branding')" title="Haz clic para cambiar el logo" class="cursor-pointer group relative w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-600 flex items-center justify-center shadow-md shadow-sky-500/20 shrink-0 overflow-hidden border border-white/15">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div id="headerLogoContainer" onclick="handleHeaderLogoClick()" title="Logo CEVECO" class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-ceveco-red to-rose-700 flex items-center justify-center shadow-lg shadow-ceveco-red/30 shrink-0 overflow-hidden border-2 border-white/20">
             <img id="headerLogoImg" src="" alt="Logo CEVECO" class="hidden w-full h-full object-contain bg-white p-1" />
             <svg id="headerLogoFallback" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
             </svg>
-            <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+            <div id="headerLogoHoverBadge" class="hidden absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
               <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
             </div>
           </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 id="headerCompanyName" class="text-lg sm:text-xl font-extrabold tracking-tight text-white">CEVECO</h1>
-              <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/35 rounded-full">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <h1 id="headerCompanyName" class="text-base sm:text-xl font-extrabold tracking-tight text-white truncate">CEVECO</h1>
+              <span class="px-2 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-ceveco-red text-white rounded-full shadow-xs">
                 Inicial 25% · Lista Propia
               </span>
               <span id="cloudStatusBadge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
                 Conectando...
               </span>
             </div>
-            <p class="text-xs text-slate-300">Simulador de Crédito (25% Inicial) & Precios Especiales de Contado</p>
+            <p class="text-[11px] sm:text-xs text-slate-300 truncate">Crédito 25% Inicial · Credicontado (3 Cuotas) · Contado</p>
           </div>
         </div>
 
-        <!-- Acciones Principales -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <button onclick="openShareModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/15 transition">
-            <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <!-- Acciones Principales (Solo visibles para el Propietario desbloqueado) -->
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <button id="ownerShareBtn" onclick="openShareModal()" class="hidden flex-1 sm:flex-initial items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/15 transition">
+            <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
             </svg>
-            <span>Compartir App</span>
+            <span>Compartir</span>
           </button>
 
-          <button onclick="openAdminModal()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs sm:text-sm font-bold shadow-md shadow-emerald-500/25 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <button id="ownerAdminBtn" onclick="openAdminModal()" class="hidden flex-1 sm:flex-initial items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-ceveco-red to-rose-600 hover:from-rose-500 hover:to-ceveco-red text-white text-xs sm:text-sm font-bold shadow-md shadow-ceveco-red/30 transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
             </svg>
-            <span>Actualizar Listas (PDF)</span>
+            <span>Actualizar Listas</span>
+          </button>
+
+          <button id="ownerAuthBtn" onclick="handleOwnerAuthButton()" title="Acceso exclusivo del propietario" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white text-xs font-semibold border border-white/15 transition shrink-0">
+            <svg id="ownerLockIcon" class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span id="ownerAuthLabel">Propietario</span>
           </button>
         </div>
       </div>
@@ -132,26 +142,26 @@
   </header>
 
   <!-- PANEL DE CONTROL DE FINANCIACIÓN Y BUSCADOR -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 w-full">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-3.5 sm:p-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
         
         <!-- Bloque Izquierdo: Buscador y Ordenamiento -->
-        <div class="lg:col-span-6 space-y-3">
-          <label for="searchInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+        <div class="lg:col-span-6 space-y-2.5 sm:space-y-3">
+          <label for="searchInput" class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-ceveco-navy">
             Buscar producto o referencia
           </label>
           <div class="relative">
             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-              <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 text-ceveco-red" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
             <input 
               type="text" 
               id="searchInput" 
-              placeholder="Ej: 32K88, Nevera No Frost, Honda XR, Colchón 140..." 
-              class="w-full pl-11 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition"
+              placeholder="Ej: 32K88, Nevera No Frost, Honda XR, Colchón..." 
+              class="w-full pl-11 pr-10 py-2.5 sm:py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ceveco-red focus:bg-white transition"
             />
             <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -160,12 +170,12 @@
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <select id="categorySelect" class="flex-1 min-w-[170px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
+            <select id="categorySelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-ceveco-red">
               <option value="TODAS">Todas las Categorías</option>
             </select>
 
-            <select id="sortSelect" class="flex-1 min-w-[170px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <select id="sortSelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-ceveco-red">
               <option value="DEFAULT">Orden: Destacados</option>
               <option value="PRICE_ASC">Menor Precio Especial</option>
               <option value="PRICE_DESC">Mayor Precio Especial</option>
@@ -175,39 +185,40 @@
         </div>
 
         <!-- Bloque Derecho: Simulador Global de Cuotas (3 a 18 meses) -->
-        <div class="lg:col-span-6 bg-gradient-to-br from-slate-900 to-ceveco-navy text-white rounded-2xl p-4 sm:p-5 border border-slate-800 shadow-inner">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="lg:col-span-6 bg-gradient-to-br from-ceveco-dark via-ceveco-navy to-slate-900 text-white rounded-2xl p-4 sm:p-5 border border-ceveco-navy shadow-md relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-ceveco-red/10 rounded-full -mr-10 -mt-10 pointer-events-none"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3 relative">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Simulador de Crédito Global</span>
-              <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-400">Simulador de Crédito Global</span>
+              <h2 class="text-sm sm:text-lg font-bold text-white flex items-center gap-2 mt-0.5">
                 Plazo seleccionado: 
-                <span id="selectedMonthsDisplay" class="px-2.5 py-0.5 rounded-lg bg-sky-500 text-white font-extrabold text-base sm:text-lg">12 meses</span>
+                <span id="selectedMonthsDisplay" class="px-2.5 py-0.5 rounded-lg bg-ceveco-red text-white font-extrabold text-sm sm:text-lg shadow-xs">12 meses</span>
               </h2>
             </div>
             <div class="text-right">
-              <span class="block text-[11px] text-slate-400">Inicial: <strong class="text-amber-300">25% Contado</strong></span>
-              <span class="block text-[11px] text-slate-400">Factor aplicado: <strong id="selectedFactorDisplay" class="text-emerald-400">101</strong></span>
+              <span class="block text-[11px] text-slate-300">Inicial: <strong class="text-amber-300">25% Contado</strong></span>
+              <span class="block text-[11px] text-slate-300">Factor aplicado: <strong id="selectedFactorDisplay" class="text-amber-300">101</strong></span>
             </div>
           </div>
 
           <!-- Control deslizante de 3 a 18 meses -->
-          <div class="mb-3.5">
-            <div class="flex justify-between text-[11px] text-slate-400 font-semibold mb-1">
-              <span>3 meses (Factor 354)</span>
-              <span>10 meses (Factor 117)</span>
-              <span>18 meses (Factor 73)</span>
+          <div class="mb-3.5 relative">
+            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-300 font-semibold mb-1.5">
+              <span>3 meses (F: 354)</span>
+              <span>10 meses (F: 117)</span>
+              <span>18 meses (F: 73)</span>
             </div>
             <input type="range" id="monthsSlider" min="3" max="18" value="12" step="1" class="w-full appearance-none bg-transparent" />
           </div>
 
           <!-- Botones rápidos de cuotas -->
-          <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+          <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 relative">
             <button type="button" data-month-btn="3" onclick="setMonths(3)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">3m</button>
             <button type="button" data-month-btn="4" onclick="setMonths(4)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">4m</button>
             <button type="button" data-month-btn="5" onclick="setMonths(5)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">5m</button>
             <button type="button" data-month-btn="6" onclick="setMonths(6)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">6m</button>
             <button type="button" data-month-btn="9" onclick="setMonths(9)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">9m</button>
-            <button type="button" data-month-btn="12" onclick="setMonths(12)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-white shadow transition">12m</button>
+            <button type="button" data-month-btn="12" onclick="setMonths(12)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-ceveco-red text-white shadow transition">12m</button>
             <button type="button" data-month-btn="15" onclick="setMonths(15)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">15m</button>
             <button type="button" data-month-btn="18" onclick="setMonths(18)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">18m</button>
           </div>
@@ -218,13 +229,13 @@
   </section>
 
   <!-- FILTROS POR MARCA (CHIPS HORIZONTALES) Y SELECTOR DE VISTA -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 w-full">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-      <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Filtrar por Marca</span>
+      <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-ceveco-navy">Filtrar por Marca</span>
       <div class="flex items-center gap-2">
         <!-- Selector Vista Tarjetas vs Tabla 4 Columnas -->
         <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-200 shadow-xs">
-          <button id="viewCardsBtn" onclick="setViewMode('cards')" class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-dark text-white transition">
+          <button id="viewCardsBtn" onclick="setViewMode('cards')" class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-navy text-white transition">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
             </svg>
@@ -234,11 +245,11 @@
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M3 6h18M3 18h18" />
             </svg>
-            <span>Tabla 4 Cols</span>
+            <span>Tabla</span>
           </button>
         </div>
 
-        <span id="resultsCounter" class="text-xs font-semibold text-slate-600 bg-white px-2.5 py-1 rounded-full border border-slate-200">
+        <span id="resultsCounter" class="text-[11px] sm:text-xs font-semibold text-ceveco-navy bg-white px-2.5 py-1 rounded-full border border-slate-200">
           Mostrando 0 productos
         </span>
       </div>
@@ -249,8 +260,8 @@
   </section>
 
   <!-- GRILLA DE PRODUCTOS / VISTA TABLA 4 COLUMNAS -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-    <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-16 w-full flex-1">
+    <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
       <!-- Tarjetas de producto generadas por JS -->
     </div>
 
@@ -259,12 +270,12 @@
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="bg-ceveco-dark text-white text-[11px] uppercase tracking-wider">
-              <th class="px-4 py-3.5 font-extrabold w-48">Col 1 · Referencia Exacta</th>
+            <tr class="bg-ceveco-dark text-white text-[11px] uppercase tracking-wider border-b-2 border-ceveco-red">
+              <th class="px-4 py-3.5 font-extrabold w-44">Col 1 · Referencia</th>
               <th class="px-4 py-3.5 font-extrabold">Col 2 · Detalle del Producto</th>
-              <th class="px-4 py-3.5 font-extrabold text-right w-56">Col 3 · Contado & Crédito (<span class="table-months-label">12</span>m)</th>
-              <th class="px-4 py-3.5 font-extrabold text-right w-48">Col 4 · Especial Contado</th>
-              <th class="px-4 py-3.5 font-extrabold text-center w-28">Cotizar</th>
+              <th class="px-4 py-3.5 font-extrabold text-right w-64">Col 3 · Crédito (<span class="table-months-label">12</span>m) & Credicontado</th>
+              <th class="px-4 py-3.5 font-extrabold text-right w-44">Col 4 · Especial Contado</th>
+              <th class="px-4 py-3.5 font-extrabold text-center w-24">Cotizar</th>
             </tr>
           </thead>
           <tbody id="productsTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm">
@@ -275,31 +286,31 @@
     </div>
 
     <!-- Estado Vacío -->
-    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 mt-4">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400">
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-2xl border border-slate-200 mt-4">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-rose-50 flex items-center justify-center text-ceveco-red">
         <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
       </div>
       <h3 class="text-lg font-bold text-slate-800">No encontramos productos con ese filtro</h3>
       <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Intenta borrar el texto de búsqueda o selecciona "Todas" en las marcas y categorías.</p>
-      <button onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition">
+      <button onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-ceveco-red hover:bg-rose-700 text-white text-sm font-semibold transition">
         Restablecer filtros
       </button>
     </div>
   </main>
 
   <!-- MODAL 1: TABLA COMPLETA DE FINANCIACIÓN DEL PRODUCTO (3 A 18 MESES) -->
-  <div id="detailModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+  <div id="detailModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <!-- Cabecera Modal -->
-      <div class="bg-ceveco-dark text-white px-6 py-4 flex items-start justify-between gap-4">
+      <div class="bg-gradient-to-r from-ceveco-dark to-ceveco-navy text-white px-4 sm:px-6 py-4 flex items-start justify-between gap-4 border-b-2 border-ceveco-red">
         <div>
           <div class="flex items-center gap-2 mb-1">
-            <span id="modalBrandBadge" class="px-2 py-0.5 text-[11px] font-bold uppercase rounded bg-sky-500 text-white">MARCA</span>
-            <span id="modalRefBadge" class="text-xs font-mono text-cyan-300">REF: ---</span>
+            <span id="modalBrandBadge" class="px-2 py-0.5 text-[11px] font-bold uppercase rounded bg-ceveco-red text-white">MARCA</span>
+            <span id="modalRefBadge" class="text-xs font-mono text-amber-300">REF: ---</span>
           </div>
-          <h3 id="modalProductTitle" class="text-base sm:text-lg font-bold leading-snug">Detalle del producto</h3>
+          <h3 id="modalProductTitle" class="text-sm sm:text-lg font-bold leading-snug">Detalle del producto</h3>
         </div>
         <button onclick="closeDetailModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -309,35 +320,40 @@
       </div>
 
       <!-- Cuerpo Modal -->
-      <div class="p-6 overflow-y-auto space-y-5">
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5">
         <!-- Resumen Financiero -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-            <span class="block text-[11px] font-bold uppercase text-emerald-700">Precio Especial Contado</span>
-            <span id="modalPromoPrice" class="text-lg font-extrabold text-emerald-700">$0</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="block text-[10px] font-bold uppercase text-emerald-700">Especial Contado</span>
+            <span id="modalPromoPrice" class="text-base sm:text-lg font-extrabold text-emerald-700">$0</span>
           </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="block text-[11px] font-bold uppercase text-slate-500">Base Contado (Crédito)</span>
-            <span id="modalBasePrice" class="text-lg font-bold text-slate-700">$0</span>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-[10px] font-bold uppercase text-slate-500">Base Financiación</span>
+            <span id="modalBasePrice" class="text-base sm:text-lg font-bold text-slate-800">$0</span>
           </div>
-          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
-            <span class="block text-[11px] font-bold uppercase text-sky-700">Cuota Inicial (25%)</span>
-            <span id="modalDownPayment" class="text-lg font-extrabold text-sky-700">$0</span>
-            <span id="modalFinancedBalance" class="block text-[11px] text-sky-600 mt-0.5">Saldo: $0</span>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <span class="block text-[10px] font-bold uppercase text-amber-800">Credicontado (÷ 3)</span>
+            <span id="modalCredicontado" class="text-base sm:text-lg font-extrabold text-amber-800">$0</span>
+            <span class="block text-[10px] text-amber-700 mt-0.5">3 cuotas iguales</span>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200">
+            <span class="block text-[10px] font-bold uppercase text-ceveco-red">Cuota Inicial (25%)</span>
+            <span id="modalDownPayment" class="text-base sm:text-lg font-extrabold text-ceveco-dark">$0</span>
+            <span id="modalFinancedBalance" class="block text-[10px] text-slate-600 mt-0.5">Saldo: $0</span>
           </div>
         </div>
 
         <!-- Tabla de 3 a 18 cuotas -->
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Plan de Cuotas Mensuales (3 a 18 meses · Saldo 75%)</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-ceveco-navy mb-2.5">Plan de Cuotas Mensuales (3 a 18 meses · Saldo 75%)</h4>
           <div class="border border-slate-200 rounded-xl overflow-hidden">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-slate-100 text-slate-600 text-xs uppercase font-bold">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-slate-100 text-slate-700 text-xs uppercase font-bold">
                 <tr>
-                  <th class="px-4 py-2.5">Plazo</th>
-                  <th class="px-4 py-2.5">Factor</th>
-                  <th class="px-4 py-2.5 text-right">Cuota Mensual</th>
-                  <th class="px-4 py-2.5 text-right">Acción</th>
+                  <th class="px-3 sm:px-4 py-2.5">Plazo</th>
+                  <th class="px-3 sm:px-4 py-2.5">Factor</th>
+                  <th class="px-3 sm:px-4 py-2.5 text-right">Cuota Mensual</th>
+                  <th class="px-3 sm:px-4 py-2.5 text-right">Acción</th>
                 </tr>
               </thead>
               <tbody id="modalInstallmentsTable" class="divide-y divide-slate-200">
@@ -349,7 +365,7 @@
       </div>
 
       <!-- Footer Modal -->
-      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+      <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
         <button onclick="closeDetailModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition">
           Cerrar
         </button>
@@ -617,6 +633,25 @@
             </div>
           </div>
 
+          <!-- Cambiar Clave (PIN) del Propietario -->
+          <div class="p-4 rounded-xl bg-slate-900 text-white space-y-3">
+            <div>
+              <h4 class="text-sm font-bold text-amber-300 flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                Seguridad del Propietario (PIN de Administración)
+              </h4>
+              <p class="text-xs text-slate-300 mt-0.5">Solo quien conozca esta clave podrá compartir la app, cambiar el logo o agregar/eliminar listas.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="password" id="newOwnerPinInput" maxlength="20" placeholder="Nueva clave de propietario (Ej: 2026)" class="flex-1 px-3 py-2 bg-white/10 border border-white/20 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <button type="button" onclick="updateOwnerPin()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition shrink-0">
+                Guardar Nueva Clave
+              </button>
+            </div>
+          </div>
+
           <!-- Eliminar Archivo PDF o Marca Completa -->
           <div class="p-4 rounded-xl bg-rose-50/80 border border-rose-200 space-y-3">
             <div>
@@ -696,10 +731,49 @@
     </div>
   </div>
 
+  <!-- MODAL 4: INICIO DE SESIÓN DEL PROPIETARIO -->
+  <div id="ownerLoginModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4 border border-slate-200">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-ceveco-dark text-amber-300 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Acceso de Propietario</h3>
+            <p class="text-[11px] text-slate-500">Gestionar listas, logo y enlace</p>
+          </div>
+        </div>
+        <button onclick="closeOwnerLoginModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form onsubmit="submitOwnerLogin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Clave / PIN del Propietario</label>
+          <input type="password" id="ownerPinLoginInput" required placeholder="Ingresa tu clave..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-ceveco-red">
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeOwnerLoginModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-ceveco-red hover:bg-rose-700 text-white text-xs font-extrabold shadow transition">
+            Desbloquear
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
-    // 1. TABLA OFICIAL DE FACTORES DE FINANCIACIÓN (3 A 18 CUOTAS)
+    // 1. TABLA OFICIAL DE FACTORES DE FINANCIACIÓN (3 A 18 CUOTAS · INICIAL 25%)
     // =========================================================================
+    const DOWN_PAYMENT_RATE = 0.25;
     const FINANCING_FACTORS = {
       3: 354,
       4: 269,
@@ -719,126 +793,10 @@
       18: 73
     };
 
-    // Porcentaje de cuota inicial: 25% (Saldo a financiar: 75%)
-    const DOWN_PAYMENT_RATE = 0.25;
-
     // =========================================================================
-    // 2. CATÁLOGO COMPLETO CON REFERENCIAS EXACTAS DE LOS PDFs DE CEVECO
+    // 2. CATÁLOGO INICIAL PRECARGADO (MOTOS Y ELECTRODOMÉSTICOS CEVECO)
     // =========================================================================
     const DEFAULT_PRODUCTS = [
-      // CHALLENGER
-      { id: 'ch-1', ref: '32K88 T2 NG', marca: 'CHALLENGER', categoria: 'Televisores', detalle: 'Televisor 32" LED BASICO, HDMI, USB, DVB T2, TDT, resolución HD colores más brillantes y nítidos', contado: 610000, promocion: 555000 },
-      { id: 'ch-2', ref: '32KG90 BT', marca: 'CHALLENGER', categoria: 'Televisores', detalle: 'Televisor 32" HD Google TV con Bluetooth 5.1, WIFI, Chromecast, Play Store y Control por voz', contado: 740000, promocion: 670000 },
-      { id: 'ch-3', ref: '40KG90 BT', marca: 'CHALLENGER', categoria: 'Televisores', detalle: 'Televisor 40" FULL HD Google TV, Bluetooth, control por voz con Hey Google, conectividad WiFi', contado: 1010000, promocion: 915000 },
-      { id: 'ch-4', ref: '43KG90 BT T2', marca: 'CHALLENGER', categoria: 'Televisores', detalle: 'Televisor 43" LED FULL HD Google TV con Wifi, Bluetooth, Chromecast y Control por voz. Incluye soporte de pared', contado: 1150000, promocion: 1040000 },
-      { id: 'ch-5', ref: 'QLED 50KG190', marca: 'CHALLENGER', categoria: 'Televisores', detalle: 'Televisor QLED 50" Google TV con Bluetooth 5.1, Chromecast, WiFi dual, 3 HDMI y Control por voz', contado: 1640000, promocion: 1485000 },
-      { id: 'ch-6', ref: '55KG85', marca: 'CHALLENGER', categoria: 'Televisores', detalle: 'Televisor 4K 55" Google TV con Bluetooth 5.1, Chromecast, WiFi dual, 3 HDMI y Control por voz', contado: 1815000, promocion: 1645000 },
-      { id: 'ch-7', ref: '58KG290', marca: 'CHALLENGER', categoria: 'Televisores', detalle: 'Televisor QLED 58" Google TV con Bluetooth 5.1, Chromecast, WiFi dual, 3 HDMI y Control por voz', contado: 1990000, promocion: 1800000 },
-      { id: 'ch-8', ref: '65KG290', marca: 'CHALLENGER', categoria: 'Televisores', detalle: 'Televisor QLED 65" Google TV con Bluetooth 5.1, Chromecast, WiFi dual, 3 HDMI y Control por voz', contado: 2525000, promocion: 2290000 },
-      { id: 'ch-9', ref: '75TG4770', marca: 'CHALLENGER', categoria: 'Televisores', detalle: 'Televisor 4K 75" Google TV con Bluetooth 5.1, Chromecast, WiFi dual, 3 puertos HDMI y Control por voz', contado: 3860000, promocion: 3495000 },
-      { id: 'ch-10', ref: 'CR 121', marca: 'CHALLENGER', categoria: 'Neveras y Congeladores', detalle: 'Minibar 121 Litros, Titanium Negro, Frost, parte externa en lámina galvanizada prepintada resistente al óxido', contado: 850000, promocion: 770000 },
-      { id: 'ch-11', ref: 'CR 249', marca: 'CHALLENGER', categoria: 'Neveras y Congeladores', detalle: 'Nevera No Frost 249 Litros, bajo consumo energético, refrigerante R600a, Smart Pocket', contado: 1890000, promocion: 1710000 },
-      { id: 'ch-12', ref: 'CR 317', marca: 'CHALLENGER', categoria: 'Neveras y Congeladores', detalle: 'Nevera No Frost 317 Litros, panel digital clase tropical de bajo ruido y bajo consumo energético, sistema multiflujo, R600a', contado: 2160000, promocion: 1955000 },
-      { id: 'ch-13', ref: 'CRA 420', marca: 'CHALLENGER', categoria: 'Neveras y Congeladores', detalle: 'Nevera No Frost 403 Litros INVERTER, panel digital clase tropical, sistema multiflujo, R600a', contado: 2715000, promocion: 2460000 },
-      { id: 'ch-14', ref: 'CR 325', marca: 'CHALLENGER', categoria: 'Neveras y Congeladores', detalle: 'Nevera TIPO EUROPEO No Frost 325 Litros, bajo consumo energético, sistema multiflujo, refrigerante R600a', contado: 2760000, promocion: 2500000 },
-      { id: 'ch-15', ref: 'CV 430', marca: 'CHALLENGER', categoria: 'Neveras y Congeladores', detalle: 'Congelador VERTICAL 168 Lts, eco amigable libre de CFC, bajo nivel de ruido, 6 bandejas con amplio interior', contado: 1975000, promocion: 1805000 },
-      { id: 'ch-16', ref: 'CH 100', marca: 'CHALLENGER', categoria: 'Neveras y Congeladores', detalle: 'Congelador 97 Lts dual (congelador 0°C a -18°C y refrigerador 1°C a 5°C), lámina galvanizada prepintada', contado: 975000, promocion: 895000 },
-      { id: 'ch-17', ref: 'CH 226', marca: 'CHALLENGER', categoria: 'Neveras y Congeladores', detalle: 'Congelador 140 L dual (congelador 0°C a -18°C y refrigerador 1°C a 5°C), lámina galvanizada prepintada', contado: 1130000, promocion: 1035000 },
-      { id: 'ch-18', ref: 'CH 199', marca: 'CHALLENGER', categoria: 'Neveras y Congeladores', detalle: 'Congelador 204 L dual (congelador 0°C a -18°C y refrigerador 1°C a 5°C), lámina galvanizada prepintada', contado: 1275000, promocion: 1165000 },
-      { id: 'ch-19', ref: 'CH 363', marca: 'CHALLENGER', categoria: 'Neveras y Congeladores', detalle: 'Congelador 387 Lts dual (congelador 0°C a -18°C y refrigerador 1°C a 5°C), lámina galvanizada prepintada', contado: 1890000, promocion: 1730000 },
-      { id: 'ch-20', ref: 'CH 396', marca: 'CHALLENGER', categoria: 'Neveras y Congeladores', detalle: 'Congelador doble puerta 535 L, sistema dual de refrigeración y congelación, bajo consumo energético y chapas de seguridad', contado: 2725000, promocion: 2495000 },
-
-      // COMODISIMOS
-      { id: 'co-1', ref: 'CSO 90-15 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Semiortopédico medida 90x190 cm, altura 15 cm', contado: 705000, promocion: 635000 },
-      { id: 'co-2', ref: 'CSO 100-15 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Semiortopédico medida 100x190 cm, altura 15 cm', contado: 770000, promocion: 690000 },
-      { id: 'co-3', ref: 'CSO 120-15 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Semiortopédico medida 120x190 cm, altura 15 cm', contado: 955000, promocion: 860000 },
-      { id: 'co-4', ref: 'CSO 130-15 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Semiortopédico medida 130x190 cm, altura 15 cm', contado: 1045000, promocion: 940000 },
-      { id: 'co-5', ref: 'CSO 140-15 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Semiortopédico medida 140x190 cm, altura 15 cm', contado: 1090000, promocion: 980000 },
-      { id: 'co-6', ref: 'DUAL - CLASSIC FOAM 90X190 22 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Ortopédico Dual o Classic Foam 90x190 cm, altura 22 cm', contado: 720000, promocion: 645000 },
-      { id: 'co-7', ref: 'DUAL - CLASSIC FOAM 100X180-100X190 22 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Ortopédico Dual o Classic Foam 100x180 / 100x190 cm, altura 22 cm', contado: 810000, promocion: 730000 },
-      { id: 'co-8', ref: 'DUAL - CLASSIC FOAM 120X180-120X190 22 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Ortopédico Dual o Classic Foam 120x180 / 120x190 cm, altura 22 cm', contado: 1005000, promocion: 895000 },
-      { id: 'co-9', ref: 'DUAL - CLASSIC FOAM 140X190 - 130X190 22 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Ortopédico Dual o Classic Foam 140x190 / 130x190 cm, altura 22 cm', contado: 1150000, promocion: 1030000 },
-      { id: 'co-10', ref: 'DUAL - CLASSIC FOAM 160X190 22 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Ortopédico Dual o Classic Foam 160x190 cm, altura 22 cm', contado: 1215000, promocion: 1090000 },
-      { id: 'co-11', ref: 'DUAL - CLASSIC FOAM 200X200 22 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Ortopédico Dual o Classic Foam 200x200 cm, altura 22 cm', contado: 1775000, promocion: 1595000 },
-      { id: 'co-12', ref: 'CRE 100X190 - 23 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Resortado STD Comf Celia 100x190 cm, altura 23 cm', contado: 1020000, promocion: 915000 },
-      { id: 'co-13', ref: 'CRE 120X190 - 23 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Resortado STD Comf Celia 120x190 cm, altura 23 cm', contado: 1200000, promocion: 1080000 },
-      { id: 'co-14', ref: 'CRE 140X190 - 23 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Resortado STD Comf Celia 140x190 cm, altura 23 cm', contado: 1450000, promocion: 1295000 },
-      { id: 'co-15', ref: 'CRE 160X190 - 23 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Resortado STD Comf Celia 160x190 cm, altura 23 cm', contado: 1660000, promocion: 1495000 },
-      { id: 'co-16', ref: 'COE 100X190 - 21 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Ortopédico Estándar 100x190 cm, altura 21 cm', contado: 1135000, promocion: 1015000 },
-      { id: 'co-17', ref: 'COE 120X190 - 21 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Ortopédico Estándar 120x190 cm, altura 21 cm', contado: 1275000, promocion: 1140000 },
-      { id: 'co-18', ref: 'COE 140X190 - 21 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Ortopédico Estándar 140x190 cm, altura 21 cm', contado: 1400000, promocion: 1255000 },
-      { id: 'co-19', ref: 'COE 160X190 - 21 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Ortopédico Estándar 160x190 cm, altura 21 cm', contado: 1700000, promocion: 1520000 },
-      { id: 'co-20', ref: 'COE 200X200 - 21 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Ortopédico Estándar 200x200 cm, altura 21 cm', contado: 2160000, promocion: 1930000 },
-      { id: 'co-21', ref: 'SUPER FLEX PILLOW (ESPUMA) 140 - 25 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Super Flex Pill x 2 Espuma 140x190 cm, altura 25 cm', contado: 2510000, promocion: 2260000 },
-      { id: 'co-22', ref: 'SUPER FLEX PILLOW (ESPUMA) 160 - 25 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Super Flex Pill x 2 Espuma 160x190 cm, altura 25 cm', contado: 2805000, promocion: 2525000 },
-      { id: 'co-23', ref: 'SUPER FLEX PILLOW (ESPUMA) 200X200 - 25 cm', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Super Flex Pill x 2 Espuma 200x200 cm, altura 25 cm', contado: 3875000, promocion: 3485000 },
-      { id: 'co-24', ref: 'SOFT MOTION 140X190', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Soft Motion PKT SLT Celia 140x190 cm', contado: 3065000, promocion: 2735000 },
-      { id: 'co-25', ref: 'SOFT MOTION 160X190', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Soft Motion PKT SLT Celia 160x190 cm', contado: 3575000, promocion: 3195000 },
-      { id: 'co-26', ref: 'SOFT MOTION 200X200', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Colchón Soft Motion PKT SLT Celia 200x200 cm', contado: 3800000, promocion: 3395000 },
-      { id: 'co-27', ref: 'CAMA BASE + DUAL 100 + VENTILADOR 07406', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Super Combo: Cama Base + Colchón Dual 100 + Ventilador Ref 07406', contado: 1520000, promocion: 1360000 },
-      { id: 'co-28', ref: 'CAMA BASE + DUAL 120 + VENTILADOR 07406', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Super Combo: Cama Base + Colchón Dual 120 + Ventilador Ref 07406', contado: 1745000, promocion: 1560000 },
-      { id: 'co-29', ref: 'CAMA BASE + DUAL 140 + VENTILADOR 07406', marca: 'COMODISIMOS', categoria: 'Colchones y Muebles', detalle: 'Super Combo: Cama Base + Colchón Dual 140 + Ventilador Ref 07406', contado: 1895000, promocion: 1700000 },
-
-      // KALLEY
-      { id: 'ka-1', ref: '32GQ200', marca: 'KALLEY', categoria: 'Televisores', detalle: 'TV de 32", Full HD, Sistema Android TV (Google), Control del TV y Smart Home por voz (Google Assistant), Netflix, YouTube, Amazon, Disney+', contado: 735000, promocion: 665000 },
-      { id: 'ka-2', ref: 'K-GTV40G200', marca: 'KALLEY', categoria: 'Televisores', detalle: 'TV de 40", Full HD, Sistema Android TV (Google), Control del TV y Smart Home por voz (Google Assistant), Netflix, YouTube, Amazon, Disney+', contado: 910000, promocion: 825000 },
-      { id: 'ka-3', ref: 'K-TV50G315', marca: 'KALLEY', categoria: 'Televisores', detalle: 'TV de 50", 4K UHD, Sistema Android TV (Google), Control del TV y Smart Home por voz (Google Assistant), apps integradas', contado: 1440000, promocion: 1305000 },
-      { id: 'ka-4', ref: 'K-TV65G315', marca: 'KALLEY', categoria: 'Televisores', detalle: 'TV de 65", Full HD, Sistema Android TV (Google), Control del TV y Smart Home por voz (Google Assistant)', contado: 2275000, promocion: 2060000 },
-      { id: 'ka-5', ref: 'K-TV75G315', marca: 'KALLEY', categoria: 'Televisores', detalle: 'TV de 75", Full HD, Sistema Android TV (Google), Control del TV y Smart Home por voz (Google Assistant)', contado: 3250000, promocion: 2940000 },
-      { id: 'ka-6', ref: 'K-PHD2', marca: 'KALLEY', categoria: 'Televisores', detalle: 'Proyector Resolución FHD con soporte para 4K, Proyección hasta 150", 4500 lúmenes imágenes claras con luz ambiente, Screen Mirroring', contado: 375000, promocion: 340000 },
-      { id: 'ka-7', ref: 'K-MW07N', marca: 'KALLEY', categoria: 'Estufas y Hogar', detalle: 'MICROONDAS, 0,7 pies (20 Lts), 700 W, descongela por peso o tiempo, inicio rápido, 2 años de garantía', contado: 280000, promocion: 255000 },
-      { id: 'ka-8', ref: 'K-DAM"G', marca: 'KALLEY', categoria: 'Estufas y Hogar', detalle: 'DISPENSADOR de mesa, botellón de 5 gl, agua fría o caliente, Bandeja de recolección, Enfriamiento por compresor', contado: 510000, promocion: 460000 },
-      { id: 'ka-9', ref: 'K-DAG2"B', marca: 'KALLEY', categoria: 'Estufas y Hogar', detalle: 'DISPENSADOR de piso para botellón de 5 gl, Gabinete, agua fría o caliente, Bandeja de recolección, Enfriamiento por compresor, Seguro de niños', contado: 585000, promocion: 525000 },
-      { id: 'ka-10', ref: 'K-DAF"B', marca: 'KALLEY', categoria: 'Estufas y Hogar', detalle: 'DISPENSADOR piso, red hidráulica con 4 filtros agua caliente (5 litros/hora) o fría (2 Litros/Hora), Enfriamiento por compresor', contado: 805000, promocion: 725000 },
-      { id: 'ka-11', ref: 'K-LAVSA7B/K', marca: 'KALLEY', categoria: 'Lavadoras', detalle: 'LAVADORA Dos tanques independientes lavar y centrifugar, 7 Kg. Temporizador análogo: Tiempo de lavado y de centrifugado programables', contado: 750000, promocion: 675000 },
-      { id: 'ka-12', ref: 'K-LDT10B1', marca: 'KALLEY', categoria: 'Lavadoras', detalle: 'LAVADORA Dos tanques independientes lavar y centrifugar, 10 Kg. Temporizador análogo: Tiempo de lavado y de centrifugado programables', contado: 740000, promocion: 665000 },
-      { id: 'ka-13', ref: 'K-MB93G', marca: 'KALLEY', categoria: 'Neveras y Congeladores', detalle: 'Nevera mini bar, potencia de 72W, Capacidad de 93 Lts, refrigerante R600A, refrigerador y congelador, 1 año de garantía', contado: 625000, promocion: 565000 },
-      { id: 'ka-14', ref: 'K-MB124N', marca: 'KALLEY', categoria: 'Neveras y Congeladores', detalle: 'Nevera mini bar, potencia de 72W, Capacidad de 124 Lts, refrigerante R600A, refrigerador y congelador, 1 año de garantía NEGRA', contado: 790000, promocion: 710000 },
-      { id: 'ka-15', ref: 'K-CH99L', marca: 'KALLEY', categoria: 'Neveras y Congeladores', detalle: 'Congelador 99 Lts, Temperatura ajustable, Ruedas para fácil desplazamiento, llave de seguridad, Tubería D type refrigeración eficiente', contado: 940000, promocion: 850000 },
-      { id: 'ka-16', ref: 'K-CH198LI', marca: 'KALLEY', categoria: 'Neveras y Congeladores', detalle: 'Congelador 198 Lts, Temperatura ajustable, Ruedas para fácil desplazamiento, llave de seguridad, Tubería D type refrigeración eficiente', contado: 1105000, promocion: 995000 },
-      { id: 'ka-17', ref: 'CH293INV"B', marca: 'KALLEY', categoria: 'Neveras y Congeladores', detalle: 'Congelador 293 Lts, Temperatura ajustable, Ruedas para fácil desplazamiento, llave de seguridad, Tubería D type refrigeración eficiente', contado: 1420000, promocion: 1275000 },
-      { id: 'ka-18', ref: 'K-VH254L', marca: 'KALLEY', categoria: 'Neveras y Congeladores', detalle: 'Congelador 254 Lts, 135W, Congelador tipo Vitrina, 2 puertas en vidrio, 2 cestas removibles, Espátula anti escarcha', contado: 2275000, promocion: 2045000 },
-      { id: 'ka-19', ref: 'K-CH508L', marca: 'KALLEY', categoria: 'Neveras y Congeladores', detalle: 'Congelador 518 Lts Refrigerador o Congelador, 1 canastilla, posee ruedas, iluminación en Led, Sistema de seguridad', contado: 2655000, promocion: 2390000 },
-      { id: 'ka-20', ref: 'K-SC211L2', marca: 'KALLEY', categoria: 'Neveras y Congeladores', detalle: 'Vitrina, Control de Temperatura interno, Ventilador interior mejora la distribución del frío, Luz Led, Gas Refrigerante R 600', contado: 1805000, promocion: 1625000 },
-      { id: 'ka-21', ref: 'K-SC309L', marca: 'KALLEY', categoria: 'Neveras y Congeladores', detalle: 'Vitrina 309 Lts, Control de Temperatura interno, Ventilador interior, Luz Led, Gas Refrigerante R 600 amigable con el medio ambiente', contado: 2265000, promocion: 2040000 },
-      { id: 'ka-22', ref: 'K-ACP12P', marca: 'KALLEY', categoria: 'Estufas y Hogar', detalle: 'Aire Acondicionado 12.000 BTU, kit instalación, control remoto, filtros, funciones: Follow Me, Sleep, Swing, Fan', contado: 1510000, promocion: 1360000 },
-      { id: 'ka-23', ref: 'K-N187L2GO', marca: 'KALLEY', categoria: 'Neveras y Congeladores', detalle: 'NEVERA convencional 187 Litros gris, dispensador de agua, rejillas de vidrio, 5 años garantía en el compresor', contado: 1085000, promocion: 975000 },
-      { id: 'ka-24', ref: 'KN362L"G', marca: 'KALLEY', categoria: 'Neveras y Congeladores', detalle: 'NEVECON tipo europeo, 362 Lts, inverter, ahorrador de energía, alarma puerta, fabricador de hielo manual', contado: 2975000, promocion: 2680000 },
-      { id: 'ka-25', ref: 'KN529"G', marca: 'KALLEY', categoria: 'Neveras y Congeladores', detalle: 'NEVECON side by side, 529 Lts, inverter, ahorrador de energía, alarma de puerta, fabricador de hielo manual', contado: 3150000, promocion: 2835000 },
-      { id: 'ka-26', ref: 'K-SPK400"N', marca: 'KALLEY', categoria: 'Herramientas y Audio', detalle: 'Parlante woofers de 15", potencia 3200 PMPO, Bluetooth, USB, SD y AUX, 2 entradas para micrófono, manijas y ruedas, luces LED', contado: 1115000, promocion: 995000 },
-      { id: 'ka-27', ref: 'K-PRO300', marca: 'KALLEY', categoria: 'Herramientas y Audio', detalle: 'Parlante Profesional woofers 15", potencia 3000 PMPO, Bluetooth, USB, SD y AUX, 2 entradas para micrófono, trípode, luces LED', contado: 1375000, promocion: 1240000 },
-
-      // EINHELL
-      { id: 'ei-1', ref: 'EH45-1348-6', marca: 'EINHELL', categoria: 'Herramientas y Audio', detalle: 'Atornillador a batería TC-SD 3,6V iones de litio, cambia de pistola a atornillador recto, recepción magnética, luz LED', contado: 170000, promocion: 150000 },
-      { id: 'ei-2', ref: 'EH42-5892-2', marca: 'EINHELL', categoria: 'Herramientas y Audio', detalle: 'Taladro percutor TH-ID 550 diseño compacto, potencia 550W, velocidad 3000 RPM, mandril 13mm', contado: 190000, promocion: 170000 },
-      { id: 'ei-3', ref: 'EH43-3100-4', marca: 'EINHELL', categoria: 'Herramientas y Audio', detalle: 'Sierra circular 7 1/4", Velocidad 5200 r.p.m, Cortes a 90° y 45°, Peso de producto 4.3kg', contado: 480000, promocion: 430000 },
-      { id: 'ei-4', ref: 'EH42-6001-9', marca: 'EINHELL', categoria: 'Herramientas y Audio', detalle: 'Pistola de Pintura eléctrica para lacas, barnices y pinturas a base de agua, Potencia 700w, recipiente 1lt, manguera 3.5m', contado: 480000, promocion: 430000 },
-      { id: 'ei-5', ref: 'EH42-5868-4', marca: 'EINHELL', categoria: 'Herramientas y Audio', detalle: 'Taladro Einhell de 1/2 + kit de herramientas, set de brocas, puntas para atornillar, nivel, martillo', contado: 550000, promocion: 490000 },
-      { id: 'ei-6', ref: 'EH45-1384-8', marca: 'EINHELL', categoria: 'Herramientas y Audio', detalle: 'Taladro Percutor TE-CD 18-2 Li-i, 18V, Torque 44 Nm, incluye 2 baterías, 1 cargador y estuche', contado: 1035000, promocion: 915000 },
-
-      // HACEB
-      { id: 'ha-1', ref: 'NEV 220 CE TI R2', marca: 'HACEB', categoria: 'Neveras y Congeladores', detalle: 'Nevera Convencional 220L, dispensador de agua tanque 2 litros, entrepaños removibles e intercambiables, acabado Alubrite o plomo', contado: 1320000, promocion: 1200000 },
-      { id: 'ha-2', ref: 'NEV 243 SE MI INV', marca: 'HACEB', categoria: 'Neveras y Congeladores', detalle: 'Nevera No Frost 226L INVERTER, dispensador de agua Slim, panel digital, fabricador de hielo, color titanium, iluminación LED', contado: 1760000, promocion: 1600000 },
-      { id: 'ha-3', ref: 'NEV 271L ME NE INV', marca: 'HACEB', categoria: 'Neveras y Congeladores', detalle: 'Nevera No Frost 259L INVERTER, dispensador de agua, Vivaflow frío envolvente, BIO ICE hielo al instante, negro esmeralda', contado: 1870000, promocion: 1700000 },
-      { id: 'ha-4', ref: 'NEV 311 INVERTER', marca: 'HACEB', categoria: 'Neveras y Congeladores', detalle: 'Nevera No Frost 294L INVERTER, dispensador de agua, Vivaflow frío envolvente, BIO ICE hielo al instante, manija interna', contado: 1970000, promocion: 1790000 },
-      { id: 'ha-5', ref: '404 ALCSE METI INV', marca: 'HACEB', categoria: 'Neveras y Congeladores', detalle: 'Nevera No Frost 379L INVERTER, nuevo diseño, mayor flexibilidad, iluminación LED, frescura envolvente, dispensador de agua titanio', contado: 2280000, promocion: 2075000 },
-      { id: 'ha-6', ref: 'NEV 448 INVERTER', marca: 'HACEB', categoria: 'Neveras y Congeladores', detalle: 'Nevera No Frost 428L INVERTER, panel digital externo, iluminación LED, frescura envolvente, dispensador de agua inox negro', contado: 2550000, promocion: 2300000 },
-      { id: 'ha-7', ref: 'GAB T', marca: 'HACEB', categoria: 'Estufas y Hogar', detalle: 'Estufa 50 cm de ancho, 4 puestos a gas y amplio gabinete con porta utensilios, color negro', contado: 715000, promocion: 650000 },
-      { id: 'ha-8', ref: '50 T', marca: 'HACEB', categoria: 'Estufas y Hogar', detalle: 'Estufa 50 cm de ancho, cubierta en acero inoxidable con 4 puestos a gas, interbloqueo y termoseguridad', contado: 850000, promocion: 770000 },
-      { id: 'ha-9', ref: '50 V', marca: 'HACEB', categoria: 'Estufas y Hogar', detalle: 'Estufa 50 cm de ancho, cubierta en acero inoxidable con 4 puestos a gas, interbloqueo y termoseguridad con tapa vidrio', contado: 960000, promocion: 875000 },
-      { id: 'ha-10', ref: '50 VP INOX', marca: 'HACEB', categoria: 'Estufas y Hogar', detalle: 'Estufa 50 cm ancho, 4 fuentes de calor a gas, encendido electrónico, gratinador eléctrico, luz interior, parrillas hierro forjado', contado: 1370000, promocion: 1245000 },
-      { id: 'ha-11', ref: '60 VF INOX', marca: 'HACEB', categoria: 'Estufas y Hogar', detalle: 'Estufa 60 cm de ancho, cubierta en acero inoxidable con 4 puestos a gas, interbloqueo y termoseguridad', contado: 1650000, promocion: 1500000 },
-      { id: 'ha-12', ref: '76 VF INOX', marca: 'HACEB', categoria: 'Estufas y Hogar', detalle: 'Estufa 76 cm, encendido electrónico, parrillas con 12 puntos de apoyo en hierro fundido, vidrio superior, gratinador eléctrico inox', contado: 2270000, promocion: 2060000 },
-      { id: 'ha-13', ref: 'LAV IVY 14 KD NE', marca: 'HACEB', categoria: 'Lavadoras', detalle: 'Lavadora DIGITAL con tecnología de lavado profundo, variedad de programas y funciones, capacidad 14 kg', contado: 1730000, promocion: 1575000 },
-      { id: 'ha-14', ref: 'LAV ZOÜ 20 KD OX', marca: 'HACEB', categoria: 'Lavadoras', detalle: 'Lavadora DIGITAL con tecnología de lavado profundo, variedad de programas y funciones, capacidad 20 kg', contado: 2145000, promocion: 1950000 },
-      { id: 'ha-15', ref: 'TOFU 60 V3 INOX', marca: 'HACEB', categoria: 'Estufas y Hogar', detalle: 'Campana en acero Inoxidable 60cms de ancho, iluminación de alto alcance y sistema de extracción bajos niveles de ruido', contado: 320000, promocion: 290000 },
-      { id: 'ha-16', ref: 'KALA 76 V3', marca: 'HACEB', categoria: 'Estufas y Hogar', detalle: 'Campana en acero Inoxidable 76cms de ancho, iluminación de alto alcance y sistema de extracción bajos niveles de ruido', contado: 735000, promocion: 670000 },
-      { id: 'ha-17', ref: 'TA 60-51 INOX GN', marca: 'HACEB', categoria: 'Estufas y Hogar', detalle: 'Cubierta con tapa quemador en hierro fundido, cubierta a gas 4 puestos en acero inoxidable, encendido electrónico, 120v', contado: 930000, promocion: 845000 },
-      { id: 'ha-18', ref: 'TANDORI CRISTAL', marca: 'HACEB', categoria: 'Estufas y Hogar', detalle: 'Cubierta parrillas en hierro fundido, en cristal templado 60x51, 4 puestos de gas, fuentes de calor selladas, encendido electrónico', contado: 1475000, promocion: 1340000 },
-      { id: 'ha-19', ref: 'CPG-5.5', marca: 'HACEB', categoria: 'Estufas y Hogar', detalle: 'Calentador BAMBU Tiro natural de 5,5 litros, no requiere ducto de evacuación, operación automática, display digital', contado: 655000, promocion: 595000 },
-      { id: 'ha-20', ref: 'BAMBU 10LT', marca: 'HACEB', categoria: 'Estufas y Hogar', detalle: 'Calentador BAMBU Tiro natural de 10 litros, operación automática, display digital, sistema de seguridad, gas natural', contado: 1010000, promocion: 915000 },
-      { id: 'ha-21', ref: 'BAMBU 12LT', marca: 'HACEB', categoria: 'Estufas y Hogar', detalle: 'Calentador BAMBU Tiro natural de 12 litros, operación automática, display digital, sistema de seguridad, gas natural', contado: 1320000, promocion: 1200000 },
-
       // HONDA
       { id: 'ho-1', ref: 'WAVE 110S CBS', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda Wave 110S CBS Modelo 2027', contado: 7990000, promocion: 7790000 },
       { id: 'ho-2', ref: 'CB 100', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda CB 100 Modelo 2026', contado: 5700000, promocion: 5500000 },
@@ -857,54 +815,7 @@
       { id: 'ho-15', ref: 'XR 300L Tornado', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda XR 300L Tornado Modelo 2027', contado: 30690000, promocion: 30490000 },
       { id: 'ho-16', ref: 'NX 190 2.0 (2026)', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda NX 190 2.0 Modelo 2026', contado: 14790000, promocion: 14590000 },
       { id: 'ho-17', ref: 'NX 190 2.0 (2027)', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda NX 190 2.0 Modelo 2027', contado: 14890000, promocion: 14690000 },
-      { id: 'ho-18', ref: 'XBLADE', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda XBLADE Modelo 2027', contado: 10490000, promocion: 10290000 },
-
-      // HYUNDAI
-      { id: 'hy-1', ref: 'HYLED4328QG', marca: 'HYUNDAI', categoria: 'Televisores', detalle: 'TV LED Full HD 43" Smart Tv, GOOGLE TV, asistente de voz de Google, HDR10, Dolby Atmos', contado: 1095000, promocion: 995000 },
-      { id: 'hy-2', ref: 'HYLED5027QG', marca: 'HYUNDAI', categoria: 'Televisores', detalle: 'TV LED Full HD 50" Smart Tv, GOOGLE TV, asistente de voz de Google, HDR10, Dolby Atmos', contado: 1430000, promocion: 1295000 },
-      { id: 'hy-3', ref: 'HYLED5813QG', marca: 'HYUNDAI', categoria: 'Televisores', detalle: 'TV LED 4K UHD 58" Smart Tv, Google Tv, asistente de voz de Google, HDR10, Dolby Atmos', contado: 1980000, promocion: 1790000 },
-      { id: 'hy-4', ref: 'HYLED7007QG', marca: 'HYUNDAI', categoria: 'Televisores', detalle: 'TV LED 4K UHD 70" Smart Tv, Google Tv, asistente de voz de Google, HDR10, Dolby Atmos', contado: 2925000, promocion: 2650000 },
-      { id: 'hy-5', ref: 'HYLED7503QMG', marca: 'HYUNDAI', categoria: 'Televisores', detalle: 'TV MINI QLED 4K UHD 75" Smart Tv, Google Tv, asistente de voz de Google, HDR10, Dolby Atmos (Promo Julio)', contado: 3825000, promocion: 3480000 },
-
-      // INDUCOL
-      { id: 'ind-1', ref: 'CH-DPB-370BL1', marca: 'INDUCOL', categoria: 'Neveras y Congeladores', detalle: 'Congelador horizontal dual puerta batiente 288 Litros para pequeños y medianos negocios, peso 50 kg, 86.5x111.5x68.5', contado: 2110000, promocion: 1895000 },
-      { id: 'ind-2', ref: 'CH-DPB-430BL1', marca: 'INDUCOL', categoria: 'Neveras y Congeladores', detalle: 'Congelador horizontal dual puerta batiente 362 Litros para pequeños y medianos negocios', contado: 2478000, promocion: 2230000 },
-      { id: 'ind-3', ref: 'VV-510BL1CDLD', marca: 'INDUCOL', categoria: 'Neveras y Congeladores', detalle: 'Vitrina Vertical Inducol en Lámina Galvanizada 421 Litros, 5 parrillas zincadas, luz LED, control digital NO FROST', contado: 5220000, promocion: 4700000 },
-
-      // INVAL
-      { id: 'in-1', ref: 'AR 2X2', marca: 'INVAL', categoria: 'Colchones y Muebles', detalle: 'Archivador Inval 2 Gavetas RTA (Mueble desarmado)', contado: 375000, promocion: 335000 },
-      { id: 'in-2', ref: 'AM 20223', marca: 'INVAL', categoria: 'Colchones y Muebles', detalle: 'Armario Inval (91X181) Amaretto D/B RTA (Mueble desarmado)', contado: 815000, promocion: 725000 },
-      { id: 'in-3', ref: 'AM 31023', marca: 'INVAL', categoria: 'Colchones y Muebles', detalle: 'Armario Inval (150X200) Amaretto D/B RTA (Mueble desarmado)', contado: 1420000, promocion: 1255000 },
-      { id: 'in-4', ref: 'AM 25423', marca: 'INVAL', categoria: 'Colchones y Muebles', detalle: 'Armario Inval (230X200) Arena / Blanco RTA (Mueble desarmado)', contado: 2045000, promocion: 1815000 },
-
-      // LG
-      { id: 'lg-1', ref: '43LM6370', marca: 'LG', categoria: 'Televisores', detalle: 'TV 43" Full HD, USB, 2 HDMI, TDT, SMART TV WebOS 3.5, Dual core', contado: 1240000, promocion: 1125000 },
-      { id: 'lg-2', ref: '50NU855', marca: 'LG', categoria: 'Televisores', detalle: 'TV NANO 50" Smart Tv Ultra UHD 4K, a5 Gen4 ThinQ, Full Navegación, HDMI, USB, Bluetooth, webOS Smart TV, CONTROL MAGIC', contado: 1800000, promocion: 1640000 },
-      { id: 'lg-3', ref: '55NU8055', marca: 'LG', categoria: 'Televisores', detalle: 'TV LED 55" Smart Tv Ultra UHD 4K, a5 Gen4 ThinQ, Full Navegación, HDMI, USB, Bluetooth, webOS Smart TV, CONTROL MAGIC', contado: 2025000, promocion: 1845000 },
-      { id: 'lg-4', ref: '65NU855', marca: 'LG', categoria: 'Televisores', detalle: 'TV LED 65" Smart Tv Ultra UHD 4K, a7 Gen9 ThinQ, Full Navegación, HDMI, USB, Bluetooth, webOS Smart TV, CONTROL MAGIC', contado: 2700000, promocion: 2455000 },
-      { id: 'lg-5', ref: '70NU850', marca: 'LG', categoria: 'Televisores', detalle: 'TV LED 70"/75" Smart Tv Ultra UHD 4K, a5 Gen4 ThinQ, Full Navegación, HDMI, USB, Bluetooth, webOS Smart TV', contado: 2845000, promocion: 2575000 },
-      { id: 'lg-6', ref: '75NU855', marca: 'LG', categoria: 'Televisores', detalle: 'TV LED 75" Smart Tv Ultra UHD 4K, a7 Gen9 ThinQ, Full Navegación, HDMI, USB, Bluetooth, webOS Smart TV, CONTROL MAGIC', contado: 3490000, promocion: 3175000 },
-      { id: 'lg-7', ref: '85NU855', marca: 'LG', categoria: 'Televisores', detalle: 'TV LED 85" Smart Tv Ultra UHD 4K, a7 Gen9 ThinQ, Full Navegación, HDMI, USB, Bluetooth, webOS Smart TV, CONTROL MAGIC', contado: 5400000, promocion: 4910000 },
-      { id: 'lg-8', ref: 'RNC-5', marca: 'LG', categoria: 'Herramientas y Audio', detalle: 'Torre de sonido con sonido envolvente, radio antena FM, cable óptico, efectos de DJ, Karaoke Star, multi juke box, bluetooth', contado: 945000, promocion: 860000 },
-      { id: 'lg-9', ref: 'RNC-7', marca: 'LG', categoria: 'Herramientas y Audio', detalle: 'Torre de Sonido, múltiples funciones DJ, Multi bluetooth, karaoke star, luces multicolor, bocina explosiva, sincronizador TV óptico', contado: 1125000, promocion: 1025000 },
-      { id: 'lg-10', ref: 'RNC-9', marca: 'LG', categoria: 'Herramientas y Audio', detalle: 'Torre de sonido, múltiples funciones DJ, Multi bluetooth, karaoke star, luces multicolor, bocina explosiva, sincronizador TV óptico', contado: 1385000, promocion: 1260000 },
-      { id: 'lg-11', ref: 'WT 9ERL', marca: 'LG', categoria: 'Lavadoras', detalle: 'Lavadora 18lbs/9kg, Motor Smart Inverter 10 años de garantía en el motor, Tecnología Turbo Drum, Smart Diagnosis, Filtro pelusas', contado: 1125000, promocion: 1025000 },
-      { id: 'lg-12', ref: 'WT13NVTB', marca: 'LG', categoria: 'Lavadoras', detalle: 'Lavadora 29lbs/13kg, Motor Smart Inverter 10 años de garantía en el motor, Tecnología Turbo Drum, Smart Diagnosis, NEGRO', contado: 1520000, promocion: 1385000 },
-      { id: 'lg-13', ref: 'WT19MVTB', marca: 'LG', categoria: 'Lavadoras', detalle: 'Lavadora 42lbs/19kg, Motor Smart Inverter 10 años de garantía en el motor, Tecnología Turbo Drum, Smart Diagnosis', contado: 1915000, promocion: 1740000 },
-      { id: 'lg-14', ref: 'WT20NBTX', marca: 'LG', categoria: 'Lavadoras', detalle: 'Lavadora 20kg, Tecnología AI DD (Inteligencia Artificial), TurboWash, Scent+, Motor Inverter Direct Drive', contado: 2085000, promocion: 1895000 },
-      { id: 'lg-15', ref: 'WT23EGTX', marca: 'LG', categoria: 'Lavadoras', detalle: 'Lavadora 46lbs/23kg, Tecnología AI DD (Inteligencia Artificial), TurboWash, Scent+, Motor Inverter Direct Drive', contado: 2475000, promocion: 2250000 },
-      { id: 'lg-16', ref: 'WT25MT6HK', marca: 'LG', categoria: 'Lavadoras', detalle: 'Lavadora 50lbs/25kg, Tecnología AI DD (Inteligencia Artificial), Función TurboWash, Scent+, Inverter Direct Drive', contado: 2645000, promocion: 2405000 },
-      { id: 'lg-17', ref: 'WD16EGN', marca: 'LG', categoria: 'Lavadoras', detalle: 'Lavadora - Secadora 16 Kg Motor Inverter Direct Drive, Tecnología AI DD, TurboWash, Steam ThinQ, Conectividad Wifi', contado: 3715000, promocion: 3375000 },
-      { id: 'lg-18', ref: 'WD22VV2S', marca: 'LG', categoria: 'Lavadoras', detalle: 'Lavadora - Secadora 22 Kg/48lbs Motor Inverter Direct Drive, Tecnología AI DD, TurboWash, Steam ThinQ, 70x77x99, Wifi', contado: 4725000, promocion: 4300000 },
-      { id: 'lg-19', ref: 'MS 2032GAS', marca: 'LG', categoria: 'Estufas y Hogar', detalle: 'Horno Microondas LG, color negro, diseño delgado, luz LED', contado: 420000, promocion: 380000 },
-      { id: 'lg-20', ref: 'MS 3032JAS', marca: 'LG', categoria: 'Estufas y Hogar', detalle: 'Horno Microondas LG, color negro, diseño delgado, luz LED', contado: 480000, promocion: 435000 },
-      { id: 'lg-21', ref: 'MS 7032JAS', marca: 'LG', categoria: 'Estufas y Hogar', detalle: 'Horno Microondas LG, color negro, diseño delgado, luz LED', contado: 565000, promocion: 515000 },
-      { id: 'lg-22', ref: 'VT22BPY', marca: 'LG', categoria: 'Neveras y Congeladores', detalle: 'Nevera Multi Air Flow: Alimentos frescos por más tiempo, Bandeja de Vidrio Templado resistente y fácil de limpiar', contado: 1670000, promocion: 1515000 },
-      { id: 'lg-23', ref: 'GS51BPP', marca: 'LG', categoria: 'Neveras y Congeladores', detalle: 'Nevecón 519 Lts, Pantalla Led táctil, color Platinum Silver, Multi-Air Flow, Compresor Smart Inverter, iluminación suave', contado: 3375000, promocion: 3070000 },
-      { id: 'lg-24', ref: 'GB-45WPT', marca: 'LG', categoria: 'Neveras y Congeladores', detalle: 'Nevera 461 Lts, Tecnología NatureFRESH, Acabado Platinum Silver, Multi-Air Flow, Fresh Zone, Compresor Smart Inverter, WIFI', contado: 3940000, promocion: 3580000 },
-      { id: 'lg-25', ref: 'LM22SGP', marca: 'LG', categoria: 'Neveras y Congeladores', detalle: 'Nevecón Tipo europeo, acero inoxidable, inverter, ahorro de energía, luz Led, multiflujo de aire, control digital, dispensador agua', contado: 5515000, promocion: 5015000 },
-      { id: 'lg-26', ref: 'GS66SXTC', marca: 'LG', categoria: 'Neveras y Congeladores', detalle: 'Nevecón Door-In-Door 668 Lts, panel de cristal de espejo con 2 pequeños golpes se ilumina, Hygiene FRESH+, dispensador agua', contado: 8325000, promocion: 7570000 },
-      { id: 'lg-27', ref: 'GM57SXM', marca: 'LG', categoria: 'Neveras y Congeladores', detalle: 'Nevecón Tipo europeo, acero inoxidable, inverter, ahorro de energía, luz Led, multiflujo de aire, control digital, dispensador agua', contado: 9565000, promocion: 8695000 }
+      { id: 'ho-18', ref: 'XBLADE', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda XBLADE Modelo 2027', contado: 10490000, promocion: 10290000 }
     ];
 
     // =========================================================================
@@ -920,7 +831,7 @@
     let pendingImportList = [];
     let currentUploadedFileName = '';
     let deleteConfirmArmed = false;
-    let customDownPayments = {}; // Mapa { [productId]: montoInicialPersonalizado }
+    let customDownPayments = {};
 
     const DEFAULT_CLOUD_CONFIG = {
       apiKey: 'AIzaSyBBLq5XtPuJX_nHRLHqMrmiARdbXs484Ls',
@@ -928,6 +839,109 @@
     };
     let firestoreDb = null;
     let isCloudConnected = false;
+
+    const OWNER_SESSION_KEY = 'ceveco_owner_unlocked_25_v1';
+    const OWNER_PIN_KEY = 'ceveco_owner_pin_25_v1';
+    let ownerPin = localStorage.getItem(OWNER_PIN_KEY) || '2026';
+    let isOwnerMode = sessionStorage.getItem(OWNER_SESSION_KEY) === 'true';
+
+    function updateOwnerUI() {
+      const shareBtn = document.getElementById('ownerShareBtn');
+      const adminBtn = document.getElementById('ownerAdminBtn');
+      const authBtn = document.getElementById('ownerAuthBtn');
+      const authLabel = document.getElementById('ownerAuthLabel');
+      const lockIcon = document.getElementById('ownerLockIcon');
+      const logoContainer = document.getElementById('headerLogoContainer');
+      const logoHoverBadge = document.getElementById('headerLogoHoverBadge');
+
+      if (isOwnerMode) {
+        if (shareBtn) { shareBtn.classList.remove('hidden'); shareBtn.classList.add('flex'); }
+        if (adminBtn) { adminBtn.classList.remove('hidden'); adminBtn.classList.add('flex'); }
+        if (authLabel) authLabel.textContent = 'Bloquear';
+        if (authBtn) {
+          authBtn.className = 'flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-xs font-bold border border-emerald-400/35 transition shrink-0';
+        }
+        if (lockIcon) {
+          lockIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />';
+        }
+        if (logoContainer) logoContainer.classList.add('cursor-pointer', 'group');
+        if (logoHoverBadge) logoHoverBadge.classList.remove('hidden');
+      } else {
+        if (shareBtn) { shareBtn.classList.add('hidden'); shareBtn.classList.remove('flex'); }
+        if (adminBtn) { adminBtn.classList.add('hidden'); adminBtn.classList.remove('flex'); }
+        if (authLabel) authLabel.textContent = 'Propietario';
+        if (authBtn) {
+          authBtn.className = 'flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white text-xs font-semibold border border-white/15 transition shrink-0';
+        }
+        if (lockIcon) {
+          lockIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />';
+        }
+        if (logoContainer) logoContainer.classList.remove('cursor-pointer', 'group');
+        if (logoHoverBadge) logoHoverBadge.classList.add('hidden');
+      }
+    }
+
+    function handleOwnerAuthButton() {
+      if (isOwnerMode) {
+        isOwnerMode = false;
+        sessionStorage.removeItem(OWNER_SESSION_KEY);
+        closeAdminModal();
+        closeShareModal();
+        updateOwnerUI();
+        showToast('Modo Propietario bloqueado', 'info');
+      } else {
+        openOwnerLoginModal();
+      }
+    }
+
+    function handleHeaderLogoClick() {
+      if (!isOwnerMode) return;
+      openAdminModal('branding');
+    }
+
+    function openOwnerLoginModal() {
+      const modal = document.getElementById('ownerLoginModal');
+      const input = document.getElementById('ownerPinLoginInput');
+      if (input) input.value = '';
+      if (modal) modal.classList.remove('hidden');
+      setTimeout(() => input && input.focus(), 80);
+    }
+
+    function closeOwnerLoginModal() {
+      const modal = document.getElementById('ownerLoginModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function submitOwnerLogin(event) {
+      event.preventDefault();
+      const entered = (document.getElementById('ownerPinLoginInput').value || '').trim();
+      if (entered === ownerPin) {
+        isOwnerMode = true;
+        sessionStorage.setItem(OWNER_SESSION_KEY, 'true');
+        closeOwnerLoginModal();
+        updateOwnerUI();
+        showToast('Modo Propietario activado', 'success');
+      } else {
+        showToast('Clave incorrecta. Intenta nuevamente.', 'error');
+      }
+    }
+
+    function updateOwnerPin() {
+      if (!isOwnerMode) return;
+      const newPin = (document.getElementById('newOwnerPinInput').value || '').trim();
+      if (newPin.length < 4) {
+        showToast('La clave debe tener al menos 4 caracteres', 'error');
+        return;
+      }
+      ownerPin = newPin;
+      localStorage.setItem(OWNER_PIN_KEY, ownerPin);
+      document.getElementById('newOwnerPinInput').value = '';
+      if (firestoreDb) {
+        pushProductsToCloud(products, false);
+      } else {
+        showToast('Nueva clave de propietario guardada', 'success');
+      }
+    }
 
     // =========================================================================
     // 4. UTILIDADES FINANCIERAS Y DE FORMATO (CUOTA INICIAL 25%)
@@ -962,6 +976,7 @@
       const financedBalance = Math.max(0, contadoPrice - downPayment);
       const rawInstallment = (financedBalance / 1000) * factor;
       const monthlyInstallment = roundUpToNextThousand(rawInstallment);
+      const credicontadoInstallment = roundUpToNextThousand(contadoPrice / 3);
       return {
         months,
         factor,
@@ -969,7 +984,8 @@
         downPayment,
         isCustomDownPayment: hasCustom && downPayment !== defaultDownPayment,
         financedBalance,
-        monthlyInstallment
+        monthlyInstallment,
+        credicontadoInstallment
       };
     }
 
@@ -1039,12 +1055,12 @@
         headerImg.src = logo;
         headerImg.classList.remove('hidden');
         headerFallback.classList.add('hidden');
-        headerContainer.classList.remove('bg-gradient-to-br', 'from-sky-400', 'to-cyan-600');
+        headerContainer.classList.remove('bg-gradient-to-br', 'from-ceveco-red', 'to-rose-700');
         headerContainer.classList.add('bg-white');
       } else if (headerImg && headerFallback) {
         headerImg.classList.add('hidden');
         headerFallback.classList.remove('hidden');
-        headerContainer.classList.add('bg-gradient-to-br', 'from-sky-400', 'to-cyan-600');
+        headerContainer.classList.add('bg-gradient-to-br', 'from-ceveco-red', 'to-rose-700');
         headerContainer.classList.remove('bg-white');
       }
 
@@ -1088,7 +1104,6 @@
       reader.onload = function (e) {
         const img = new Image();
         img.onload = function () {
-          // Redimensionar suavemente para mantener peso ligero en Firestore (< 150 KB)
           const maxDim = 320;
           let w = img.width;
           let h = img.height;
@@ -1201,6 +1216,10 @@
             updateCloudStatusUI(true, 'Nube 25% en Vivo');
             if (docSnap.exists) {
               const data = docSnap.data();
+              if (data && data.ownerPin) {
+                ownerPin = String(data.ownerPin);
+                localStorage.setItem(OWNER_PIN_KEY, ownerPin);
+              }
               if (data && data.branding) {
                 brandingConfig = {
                   companyName: data.branding.companyName || 'CEVECO',
@@ -1237,11 +1256,12 @@
         await firestoreDb.collection(CLOUD_COLLECTION).doc(CLOUD_DOC_ID).set({
           products: list,
           branding: brandingConfig,
+          ownerPin: ownerPin,
           downPaymentPercent: 25,
           updatedAt: Date.now()
         });
         if (!silent) {
-          showToast('Lista (25%) y logo sincronizados en la nube', 'success');
+          showToast('Lista (25%) y configuración sincronizadas en la nube', 'success');
         }
         return true;
       } catch (e) {
@@ -1319,13 +1339,13 @@
             onclick="selectBrand('${brand}')" 
             class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ${
               isActive 
-                ? 'bg-ceveco-dark text-white border-ceveco-dark shadow-sm' 
-                : 'bg-white text-slate-700 border-slate-200 hover:border-sky-400 hover:text-sky-700'
+                ? 'bg-ceveco-navy text-white border-ceveco-navy shadow-sm' 
+                : 'bg-white text-slate-700 border-slate-200 hover:border-ceveco-red hover:text-ceveco-red'
             }"
           >
             <span>${brand === 'TODAS' ? 'Todas las Marcas' : brand}</span>
             <span class="px-1.5 py-0.2 rounded-full text-[10px] ${
-              isActive ? 'bg-sky-500 text-white' : 'bg-slate-100 text-slate-500'
+              isActive ? 'bg-ceveco-red text-white' : 'bg-slate-100 text-slate-600'
             }">${count}</span>
           </button>
         `;
@@ -1347,17 +1367,52 @@
     // =========================================================================
     // 7. RENDERIZADO DE TARJETAS Y TABLA DE 4 COLUMNAS
     // =========================================================================
+    /**
+     * Normaliza cadenas eliminando tildes, espacios, guiones, puntos y barras
+     * para permitir búsquedas flexibles de referencias (ej: "xr150" == "XR 150-L").
+     */
+    function normalizeSearchCompact(text) {
+      return String(text || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    function normalizeSearchWords(text) {
+      return String(text || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    }
+
     function getFilteredProducts() {
-      const q = searchQuery.trim().toLowerCase();
+      const rawQ = searchQuery.trim();
+      const compactQ = normalizeSearchCompact(rawQ);
+      const queryTokens = normalizeSearchWords(rawQ).split(/\s+/).filter(Boolean);
+
       let list = products.filter(p => {
         const matchBrand = selectedBrand === 'TODAS' || p.marca.toUpperCase() === selectedBrand;
         const matchCat = selectedCategory === 'TODAS' || p.categoria === selectedCategory;
-        const matchText = !q ||
-          p.ref.toLowerCase().includes(q) ||
-          p.detalle.toLowerCase().includes(q) ||
-          p.marca.toLowerCase().includes(q) ||
-          p.categoria.toLowerCase().includes(q);
-        return matchBrand && matchCat && matchText;
+
+        if (!compactQ && queryTokens.length === 0) {
+          return matchBrand && matchCat;
+        }
+
+        const combinedText = `${p.ref} ${p.detalle} ${p.marca} ${p.categoria}`;
+        const compactTarget = normalizeSearchCompact(combinedText);
+        const wordsTarget = normalizeSearchWords(combinedText);
+
+        // Coincidencia directa ignorando espacios, guiones o signos (ej: "cb125f" o "xr-150")
+        const matchCompact = compactQ.length > 0 && compactTarget.includes(compactQ);
+        // Coincidencia por palabras clave en cualquier orden (ej: "honda 150 doble")
+        const matchTokens = queryTokens.length > 0 && queryTokens.every(token =>
+          wordsTarget.includes(token) || compactTarget.includes(token)
+        );
+
+        return matchBrand && matchCat && (matchCompact || matchTokens);
       });
 
       if (sortBy === 'PRICE_ASC') {
@@ -1375,10 +1430,10 @@
       const cardsBtn = document.getElementById('viewCardsBtn');
       const tableBtn = document.getElementById('viewTableBtn');
       if (mode === 'cards') {
-        cardsBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-dark text-white transition';
+        cardsBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-navy text-white transition';
         tableBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
       } else {
-        tableBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-dark text-white transition';
+        tableBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-navy text-white transition';
         cardsBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
       }
       renderProducts();
@@ -1411,19 +1466,23 @@
           const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
           const fin = calculateFinancing(product.contado, selectedMonths, customIni);
           return `
-            <tr class="hover:bg-sky-50/60 transition">
+            <tr class="hover:bg-rose-50/40 transition">
               <td class="px-4 py-3 align-top">
                 <span class="inline-block font-mono text-xs font-extrabold text-ceveco-dark bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md">
                   ${escapeHtml(product.ref)}
                 </span>
-                <span class="block text-[10px] font-bold uppercase text-sky-700 mt-1">${escapeHtml(product.marca)}</span>
+                <span class="block text-[10px] font-bold uppercase text-ceveco-red mt-1">${escapeHtml(product.marca)}</span>
               </td>
               <td class="px-4 py-3 align-top text-slate-700 leading-snug">
                 ${escapeHtml(product.detalle)}
               </td>
               <td class="px-4 py-3 align-top text-right">
-                <div class="text-xs font-semibold text-slate-500">Precio Lista Base: <strong class="text-slate-800">${formatCOP(product.contado)}</strong></div>
-                <div class="mt-1 flex items-center justify-end gap-1">
+                <div class="text-xs font-semibold text-slate-600">Valor Financiación: <strong class="text-slate-900">${formatCOP(product.contado)}</strong></div>
+                <div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900">
+                  <span>Credicontado (÷ 3):</span>
+                  <span>3 × ${formatCOP(fin.credicontadoInstallment)}</span>
+                </div>
+                <div class="mt-1.5 flex items-center justify-end gap-1">
                   <span class="text-[10px] text-slate-500 font-semibold">${fin.isCustomDownPayment ? 'Ini. Editada:' : 'Ini. 25%:'}</span>
                   <input
                     type="text"
@@ -1431,12 +1490,12 @@
                     value="${fin.downPayment}"
                     onchange="updateCustomDownPayment('${product.id}', this.value)"
                     title="Edita la cuota inicial para recalcular la cuota"
-                    class="w-24 px-1.5 py-0.5 text-right text-xs font-bold bg-white border ${fin.isCustomDownPayment ? 'border-amber-400 text-amber-800' : 'border-slate-300 text-slate-800'} rounded focus:outline-none focus:ring-1 focus:ring-sky-500"
+                    class="w-24 px-1.5 py-0.5 text-right text-xs font-bold bg-white border ${fin.isCustomDownPayment ? 'border-amber-400 text-amber-800' : 'border-slate-300 text-slate-800'} rounded focus:outline-none focus:ring-1 focus:ring-ceveco-red"
                   />
                   ${fin.isCustomDownPayment ? `<button onclick="resetCustomDownPayment('${product.id}')" title="Volver al 25%" class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">25%</button>` : ''}
                 </div>
                 <div class="text-[10px] text-slate-500 mt-0.5">Saldo a financiar: <strong class="text-slate-700">${formatCOP(fin.financedBalance)}</strong></div>
-                <div class="text-sm font-extrabold text-sky-700 mt-0.5">${formatCOP(fin.monthlyInstallment)}<span class="text-[11px] font-normal text-slate-500"> /mes</span></div>
+                <div class="text-sm font-extrabold text-ceveco-red mt-0.5">${formatCOP(fin.monthlyInstallment)}<span class="text-[11px] font-normal text-slate-500"> /mes</span></div>
               </td>
               <td class="px-4 py-3 align-top text-right">
                 <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-extrabold text-sm">
@@ -1450,7 +1509,7 @@
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                   </button>
-                  <button onclick="copyProductQuote('${product.id}')" title="Copiar cotización" class="p-2 rounded-lg bg-ceveco-dark hover:bg-sky-700 text-white transition">
+                  <button onclick="copyProductQuote('${product.id}')" title="Copiar cotización" class="p-2 rounded-lg bg-ceveco-navy hover:bg-ceveco-red text-white transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
                     </svg>
@@ -1472,11 +1531,11 @@
         const savings = product.contado - product.promocion;
 
         return `
-          <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-sky-300 transition-all flex flex-col justify-between overflow-hidden">
-            <div class="p-5 pb-3">
+          <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-ceveco-red/50 transition-all flex flex-col justify-between overflow-hidden">
+            <div class="p-4 sm:p-5 pb-3">
               <!-- Encabezado Marca y Referencia (Columna 1 exacta del PDF) -->
               <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="px-2.5 py-0.5 rounded-lg bg-ceveco-dark text-white text-[11px] font-extrabold tracking-wide uppercase">
+                <span class="px-2.5 py-0.5 rounded-lg bg-ceveco-navy text-white text-[11px] font-extrabold tracking-wide uppercase">
                   ${escapeHtml(product.marca)}
                 </span>
                 <span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-md truncate max-w-[65%]" title="Referencia PDF: ${escapeHtml(product.ref)}">
@@ -1485,40 +1544,52 @@
               </div>
 
               <!-- Descripción del Producto (Columna 2 del PDF) -->
-              <h3 class="text-sm font-semibold text-slate-800 leading-snug line-clamp-3 min-h-[3.6rem]" title="${escapeHtml(product.detalle)}">
+              <h3 class="text-sm font-semibold text-slate-800 leading-snug line-clamp-3 min-h-[3.5rem]" title="${escapeHtml(product.detalle)}">
                 ${escapeHtml(product.detalle)}
               </h3>
-              <span class="inline-block mt-2 text-[11px] font-medium text-slate-400">
+              <span class="inline-block mt-1.5 text-[11px] font-medium text-slate-400">
                 ${escapeHtml(product.categoria)}
               </span>
             </div>
 
-            <!-- Bloque de Precios: Columna 4 (Promoción) y Columna 3 (Contado + Financiación) -->
-            <div class="px-5 pb-5 pt-1 space-y-3">
+            <!-- Bloque de Precios: Columna 4 (Promoción), Credicontado (÷ 3) y Columna 3 (Crédito 25%) -->
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 space-y-2.5 sm:space-y-3">
               <!-- Columna 4: Precio Especial Contado -->
-              <div class="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200/80 flex items-center justify-between">
+              <div class="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200/90 flex items-center justify-between gap-2">
                 <div>
                   <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
                     Precio Especial Contado
                   </span>
-                  <span class="text-xl font-extrabold text-emerald-700 tracking-tight">
+                  <span class="text-lg sm:text-xl font-extrabold text-emerald-700 tracking-tight">
                     ${formatCOP(product.promocion)}
                   </span>
                 </div>
                 ${savings > 0 ? `
-                  <span class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">
+                  <span class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold shrink-0">
                     Ahorras ${formatCOP(savings)}
                   </span>
                 ` : ''}
               </div>
 
-              <!-- Columna 3: Crédito con Inicial Editable (25% por defecto) y Cuotas -->
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
+              <!-- Columna 3: Valor Financiación + Credicontado (÷ 3) + Crédito 25% -->
+              <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
                 <div class="flex items-center justify-between text-xs bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/80">
-                  <span class="text-slate-600 font-semibold">Precio Lista (Base Crédito):</span>
-                  <span class="font-extrabold text-slate-900">${formatCOP(product.contado)}</span>
+                  <span class="text-slate-600 font-semibold">Valor Financiación (Lista):</span>
+                  <span class="font-extrabold text-ceveco-dark">${formatCOP(product.contado)}</span>
                 </div>
-                <div class="flex items-center justify-between gap-2 text-xs">
+
+                <!-- Ítem Credicontado (Valor Financiación ÷ 3) -->
+                <div class="flex items-center justify-between text-xs bg-gradient-to-r from-amber-50 to-orange-50 px-2.5 py-2 rounded-lg border border-amber-200/90">
+                  <div>
+                    <span class="block text-[10px] font-extrabold uppercase tracking-wide text-amber-800">Credicontado (÷ 3)</span>
+                    <span class="text-[10px] text-amber-700 font-medium">3 cuotas sin recargo adicional</span>
+                  </div>
+                  <span class="text-sm font-extrabold text-amber-900">
+                    3 × ${formatCOP(fin.credicontadoInstallment)}
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 text-xs pt-0.5">
                   <label for="ini-input-${product.id}" class="text-slate-600 font-semibold flex items-center gap-1">
                     <span>${fin.isCustomDownPayment ? 'Cuota Inicial (Editada):' : 'Cuota Inicial (25%):'}</span>
                   </label>
@@ -1531,7 +1602,7 @@
                       value="${fin.downPayment.toLocaleString('es-CO')}"
                       onchange="updateCustomDownPayment('${product.id}', this.value)"
                       title="Puedes editar el valor de la cuota inicial"
-                      class="w-28 px-2 py-1 text-right font-extrabold text-xs rounded-lg border ${fin.isCustomDownPayment ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-300 text-slate-900'} focus:outline-none focus:ring-2 focus:ring-sky-500"
+                      class="w-24 sm:w-28 px-2 py-1 text-right font-extrabold text-xs rounded-lg border ${fin.isCustomDownPayment ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-300 text-slate-900'} focus:outline-none focus:ring-2 focus:ring-ceveco-red"
                     />
                     ${fin.isCustomDownPayment ? `
                       <button type="button" onclick="resetCustomDownPayment('${product.id}')" title="Restaurar inicial del 25%" class="px-1.5 py-1 rounded-md bg-amber-200 hover:bg-amber-300 text-amber-900 text-[10px] font-extrabold transition">
@@ -1540,26 +1611,26 @@
                     ` : ''}
                   </div>
                 </div>
-                <div class="pt-2 border-t border-slate-200 flex items-baseline justify-between">
+                <div class="pt-2 border-t border-slate-200 flex items-baseline justify-between gap-2">
                   <div>
-                    <span class="block text-[11px] font-bold uppercase text-sky-700">
-                      ${selectedMonths} Cuotas de
+                    <span class="block text-[11px] font-bold uppercase text-ceveco-navy">
+                      Crédito ${selectedMonths} Cuotas de
                     </span>
-                    <span class="text-[11px] font-semibold text-slate-600">Saldo a financiar: <strong>${formatCOP(fin.financedBalance)}</strong></span>
+                    <span class="text-[11px] font-semibold text-slate-600">Saldo: <strong>${formatCOP(fin.financedBalance)}</strong></span>
                   </div>
-                  <span class="text-lg font-extrabold text-sky-700">
-                    ${formatCOP(fin.monthlyInstallment)}<span class="text-xs font-semibold text-sky-600">/mes</span>
+                  <span class="text-base sm:text-lg font-extrabold text-ceveco-red">
+                    ${formatCOP(fin.monthlyInstallment)}<span class="text-xs font-semibold text-rose-600">/mes</span>
                   </span>
                 </div>
               </div>
 
               <!-- Botones de Acción -->
-              <div class="grid grid-cols-2 gap-2 pt-1">
+              <div class="grid grid-cols-2 gap-2 pt-0.5">
                 <button 
                   onclick="openDetailModal('${product.id}')" 
-                  class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition flex items-center justify-center gap-1.5"
+                  class="py-2.5 px-2.5 sm:px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-ceveco-navy text-xs font-bold transition flex items-center justify-center gap-1.5"
                 >
-                  <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 text-ceveco-red shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
                   <span>3 a 18 Cuotas</span>
@@ -1567,12 +1638,12 @@
 
                 <button 
                   onclick="copyProductQuote('${product.id}')" 
-                  class="py-2.5 px-3 rounded-xl bg-ceveco-dark hover:bg-sky-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm"
+                  class="py-2.5 px-2.5 sm:px-3 rounded-xl bg-ceveco-navy hover:bg-ceveco-red text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm"
                 >
-                  <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
                   </svg>
-                  <span>Copiar Cotización</span>
+                  <span>Cotizar</span>
                 </button>
               </div>
             </div>
@@ -1601,7 +1672,7 @@
       document.querySelectorAll('.month-quick-btn').forEach(btn => {
         const btnVal = parseInt(btn.getAttribute('data-month-btn'), 10);
         if (btnVal === selectedMonths) {
-          btn.className = 'month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-white shadow transition';
+          btn.className = 'month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-ceveco-red text-white shadow transition';
         } else {
           btn.className = 'month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition';
         }
@@ -1654,17 +1725,21 @@
       document.getElementById('modalProductTitle').textContent = product.detalle;
       document.getElementById('modalPromoPrice').textContent = formatCOP(product.promocion);
       document.getElementById('modalBasePrice').textContent = formatCOP(product.contado);
+      const modalCrediEl = document.getElementById('modalCredicontado');
+      if (modalCrediEl) {
+        modalCrediEl.textContent = `3 × ${formatCOP(baseFin.credicontadoInstallment)}`;
+      }
 
       const modalDownContainer = document.getElementById('modalDownPayment');
       modalDownContainer.innerHTML = `
         <div class="flex items-center gap-1 mt-0.5">
-          <span class="text-sm font-bold text-sky-700">$</span>
+          <span class="text-sm font-bold text-ceveco-red">$</span>
           <input
             type="text"
             inputmode="numeric"
             value="${baseFin.downPayment.toLocaleString('es-CO')}"
             onchange="handleModalDownPaymentChange('${product.id}', this.value)"
-            class="w-full px-2 py-0.5 text-base font-extrabold text-sky-900 bg-white border border-sky-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500"
+            class="w-full px-2 py-0.5 text-sm sm:text-base font-extrabold text-ceveco-dark bg-white border border-rose-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-ceveco-red"
           />
           ${baseFin.isCustomDownPayment ? `<button type="button" onclick="handleModalDownPaymentReset('${product.id}')" class="px-1.5 py-1 rounded bg-amber-200 text-amber-900 text-[10px] font-bold shrink-0">25%</button>` : ''}
         </div>
@@ -1677,14 +1752,14 @@
         const calc = calculateFinancing(product.contado, m, customIni);
         const isCurrent = m === selectedMonths;
         rowsHtml += `
-          <tr class="${isCurrent ? 'bg-sky-50 font-bold' : 'hover:bg-slate-50'}">
-            <td class="px-4 py-2.5 text-slate-800">
-              ${m} meses ${isCurrent ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-sky-600 text-white">Actual</span>' : ''}
+          <tr class="${isCurrent ? 'bg-rose-50 font-bold' : 'hover:bg-slate-50'}">
+            <td class="px-3 sm:px-4 py-2.5 text-slate-800">
+              ${m} meses ${isCurrent ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-ceveco-red text-white">Actual</span>' : ''}
             </td>
-            <td class="px-4 py-2.5 text-slate-500 font-mono text-xs">${calc.factor}</td>
-            <td class="px-4 py-2.5 text-right text-sky-700 font-extrabold">${formatCOP(calc.monthlyInstallment)}</td>
-            <td class="px-4 py-2.5 text-right">
-              <button onclick="copyProductQuote('${product.id}', ${m})" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-ceveco-dark hover:text-white text-slate-700 text-xs font-semibold transition">
+            <td class="px-3 sm:px-4 py-2.5 text-slate-500 font-mono text-xs">${calc.factor}</td>
+            <td class="px-3 sm:px-4 py-2.5 text-right text-ceveco-red font-extrabold">${formatCOP(calc.monthlyInstallment)}</td>
+            <td class="px-3 sm:px-4 py-2.5 text-right">
+              <button onclick="copyProductQuote('${product.id}', ${m})" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-ceveco-navy hover:text-white text-slate-700 text-xs font-semibold transition">
                 Copiar
               </button>
             </td>
@@ -1730,8 +1805,9 @@
         `• *Ref:* ${product.ref}`,
         `• *Producto:* ${product.detalle}`,
         `• *Precio Especial Contado:* ${formatCOP(product.promocion)}`,
+        `• *Valor Financiación:* ${formatCOP(product.contado)}`,
+        `• *Credicontado (÷ 3):* 3 cuotas de ${formatCOP(fin.credicontadoInstallment)}`,
         `• *Plan Crédito (${months} meses):*`,
-        `   - Precio Lista Financiado: ${formatCOP(product.contado)}`,
         `   - ${iniLabel}: ${formatCOP(fin.downPayment)}`,
         `   - Saldo a Financiar: ${formatCOP(fin.financedBalance)}`,
         `   - *${months} cuotas mensuales de: ${formatCOP(fin.monthlyInstallment)}*`
@@ -1760,6 +1836,10 @@
     // 10. MODAL DE ADMINISTRACIÓN E IMPORTACIÓN DESDE PDF / CSV
     // =========================================================================
     function openAdminModal(initialTab = 'upload') {
+      if (!isOwnerMode) {
+        openOwnerLoginModal();
+        return;
+      }
       document.getElementById('adminModal').classList.remove('hidden');
       populateDeleteTargets();
       switchAdminTab(initialTab);
@@ -2187,6 +2267,10 @@
     }
 
     function handleDeleteFileClick() {
+      if (!isOwnerMode) {
+        openOwnerLoginModal();
+        return;
+      }
       const select = document.getElementById('deleteTargetSelect');
       if (!select || !select.value) return;
 
@@ -2256,6 +2340,10 @@
     // 12. COMPARTIR APLICACIÓN
     // =========================================================================
     function openShareModal() {
+      if (!isOwnerMode) {
+        openOwnerLoginModal();
+        return;
+      }
       const urlInput = document.getElementById('shareUrlInput');
       urlInput.value = window.location.href;
       document.getElementById('shareModal').classList.remove('hidden');
@@ -2274,6 +2362,7 @@
     // 13. INICIALIZACIÓN DE EVENTOS
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      updateOwnerUI();
       loadBranding();
       loadProducts();
       populateFilters();
