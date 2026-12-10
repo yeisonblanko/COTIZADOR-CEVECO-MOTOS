@@ -1481,21 +1481,30 @@
         return `
           <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-ceveco-red/50 transition-all flex flex-col justify-between overflow-hidden">
             <div class="p-4 sm:p-5 pb-3">
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="px-2.5 py-0.5 rounded-lg bg-ceveco-navy text-white text-[11px] font-extrabold tracking-wide uppercase">
+              <div class="flex flex-wrap items-start justify-between gap-1.5 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-lg bg-ceveco-navy text-white text-[11px] font-extrabold tracking-wide uppercase shrink-0">
                   ${escapeHtml(product.marca)}
                 </span>
-                <span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-md truncate max-w-[65%]" title="Referencia: ${escapeHtml(product.ref)}">
+                <span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md break-words whitespace-normal leading-snug" title="Referencia: ${escapeHtml(product.ref)}">
                   REF: ${escapeHtml(product.ref)}
                 </span>
               </div>
 
               <h3 class="text-sm font-semibold text-slate-800 leading-snug line-clamp-3 min-h-[3.5rem]" title="${escapeHtml(product.detalle)}">
-                ${escapeHtml(product.detalle)}
-              </h3>
-              <span class="inline-block mt-1.5 text-[11px] font-medium text-slate-400">
-                ${escapeHtml(product.categoria)}
-              </span>
+            <div class="max-h-60 overflow-y-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-100 font-bold text-slate-600 sticky top-0">
+                  <tr>
+                    <th class="px-3 py-2 w-40">Col 1 · Ref Exacta PDF</th>
+                    <th class="px-3 py-2">Col 2 · Detalle</th>
+                    <th class="px-3 py-2 w-28">Marca</th>
+                    <th class="px-3 py-2 w-32">Categoría</th>
+                    <th class="px-3 py-2 text-right w-32">CONTADO (Financiar)</th>
+                    <th class="px-3 py-2 text-right w-32">Especial Contado</th>
+                  </tr>
+                </thead>
+                <tbody id="previewTableBody" class="divide-y divide-slate-200"></tbody>
+              </table>
             </div>
 
             <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 space-y-2.5 sm:space-y-3">
@@ -1860,6 +1869,7 @@
                 u.includes('DESCRIPCI') ||
                 u.includes('CARACTERISTICA') ||
                 u.includes('PROMOCION') ||
+                u.includes('ESPECIAL') ||
                 u.includes('LISTA DE PRECIOS') ||
                 u === 'CONTADO' ||
                 u === 'PRECIO' ||
@@ -1871,13 +1881,12 @@
 
             for (const it of rawItems) {
               const u = it.str.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-              if (u.includes('CONTADO') && !u.includes('CREDI') && it.x > 200) {
-                contadoColX = it.x;
-              }
-              if (u.includes('PROMOCION') && it.x > 200) {
-                promoColX = it.x;
-              } else if (promoColX === null && (u.includes('ESPECIAL') || u.includes('BONO')) && it.x > 200) {
-                promoColX = it.x;
+              if (it.x > 200) {
+                if (u.includes('ESPECIAL') || u.includes('PROMOCION') || u.includes('BONO') || u.includes('DESCUENTO')) {
+                  promoColX = it.x;
+                } else if (u.includes('CONTADO') && !u.includes('CREDI') && !u.includes('ESPECIAL')) {
+                  contadoColX = it.x;
+                }
               }
             }
 
@@ -1936,30 +1945,38 @@
                 row.prices.sort((a, b) => a.x - b.x);
 
                 let orderedPrices = row.prices.map(c => c.str);
-                if (row.prices.length >= 2 && (contadoColX !== null || promoColX !== null)) {
-                  let contadoCell = null;
-                  let promoCell = null;
+                if (row.prices.length >= 2) {
+                  if (contadoColX !== null || promoColX !== null) {
+                    let contadoCell = null;
+                    let promoCell = null;
 
-                  if (contadoColX !== null) {
-                    contadoCell = [...row.prices].sort(
-                      (a, b) => Math.abs(a.x - contadoColX) - Math.abs(b.x - contadoColX)
-                    )[0];
+                    if (promoColX !== null) {
+                      promoCell = [...row.prices].sort(
+                        (a, b) => Math.abs(a.x - promoColX) - Math.abs(b.x - promoColX)
+                      )[0];
+                    }
+
+                    const remainingForContado = row.prices.filter(c => c !== promoCell);
+                    if (contadoColX !== null && remainingForContado.length > 0) {
+                      contadoCell = [...remainingForContado].sort(
+                        (a, b) => Math.abs(a.x - contadoColX) - Math.abs(b.x - contadoColX)
+                      )[0];
+                    } else if (remainingForContado.length > 0) {
+                      contadoCell = remainingForContado[0];
+                    }
+
+                    if (!promoCell) {
+                      promoCell = row.prices.find(c => c !== contadoCell) || row.prices[row.prices.length - 1];
+                    }
+
+                    orderedPrices = [contadoCell.str, promoCell.str];
+                  } else {
+                    // Sin encabezados explícitos: el mayor es CONTADO (Financiar) y el menor es Especial Contado
+                    const sortedByVal = [...row.prices].sort(
+                      (a, b) => (parsePriceToken(b.str) || 0) - (parsePriceToken(a.str) || 0)
+                    );
+                    orderedPrices = [sortedByVal[0].str, sortedByVal[sortedByVal.length - 1].str];
                   }
-
-                  const remainingForPromo = row.prices.filter(c => c !== contadoCell);
-                  if (promoColX !== null && remainingForPromo.length > 0) {
-                    promoCell = [...remainingForPromo].sort(
-                      (a, b) => Math.abs(a.x - promoColX) - Math.abs(b.x - promoColX)
-                    )[0];
-                  } else if (remainingForPromo.length > 0) {
-                    promoCell = remainingForPromo[remainingForPromo.length - 1];
-                  }
-
-                  if (!contadoCell) {
-                    contadoCell = row.prices.find(c => c !== promoCell) || row.prices[0];
-                  }
-
-                  orderedPrices = promoCell ? [contadoCell.str, promoCell.str] : [contadoCell.str];
                 }
 
                 const c1 = row.col1.map(c => c.str).join(' ').trim();
@@ -2057,6 +2074,7 @@
           u.includes('DESCRIPCION') ||
           u.includes('CARACTERISTICA') ||
           u.includes('PROMOCION') ||
+          u.includes('PRECIO ESPECIAL') ||
           u.includes('LISTA DE PRECIOS') ||
           /^PAGINA\s+\d+/.test(u)
         );
@@ -2163,8 +2181,8 @@
 
           if (numericPrices.length === 0) continue;
 
-          const contado = numericPrices[0];
-          const promocion = numericPrices.length >= 2 ? numericPrices[numericPrices.length - 1] : contado;
+          const contado = numericPrices.length >= 2 ? Math.max(...numericPrices) : numericPrices[0];
+          const promocion = numericPrices.length >= 2 ? Math.min(...numericPrices) : numericPrices[0];
 
           const firstPriceIdx = line.indexOf(priceMatches[0]);
           const currentLeft = line.substring(0, firstPriceIdx).replace(/\|+$/, '').trim();
@@ -2263,8 +2281,12 @@
           <td class="px-2 py-1.5">
             <input type="text" value="${escapeHtml(item.categoria)}" onchange="updatePendingItem(${idx}, 'categoria', this.value)" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded text-slate-700 text-xs">
           </td>
-          <td class="px-2 py-1.5 text-right font-semibold">${formatCOP(item.contado)}</td>
-          <td class="px-2 py-1.5 text-right font-bold text-emerald-700">${formatCOP(item.promocion)}</td>
+          <td class="px-2 py-1.5 text-right">
+            <input type="number" step="1000" value="${item.contado}" onchange="updatePendingItem(${idx}, 'contado', this.value)" class="w-28 px-2 py-1 text-right bg-slate-50 border border-slate-200 rounded font-bold text-slate-800 text-xs">
+          </td>
+          <td class="px-2 py-1.5 text-right">
+            <input type="number" step="1000" value="${item.promocion}" onchange="updatePendingItem(${idx}, 'promocion', this.value)" class="w-28 px-2 py-1 text-right bg-emerald-50 border border-emerald-200 rounded font-bold text-emerald-700 text-xs">
+          </td>
         </tr>
       `).join('');
     }
@@ -2283,7 +2305,14 @@
 
     function updatePendingItem(index, field, value) {
       if (pendingImportList[index]) {
-        pendingImportList[index][field] = value.trim();
+        if (field === 'contado' || field === 'promocion') {
+          const parsed = parseInt(String(value).replace(/[^0-9]/g, ''), 10);
+          if (!isNaN(parsed)) {
+            pendingImportList[index][field] = parsed;
+          }
+        } else {
+          pendingImportList[index][field] = value.trim();
+        }
       }
     }
 
