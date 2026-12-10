@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cotizador y Simulador de Financiación CEVECO (Inicial 25%)</title>
+  <title>Cotizador CEVECO (Inicial 25%)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -82,7 +82,7 @@
   <!-- TOAST / NOTIFICACIONES NO INTRUSIVAS -->
   <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- BARRA SUPERIOR DE NAVEGACIÓN (IDENTIDAD CORPORATIVA CEVECO) -->
+  <!-- BARRA SUPERIOR DE NAVEGACIÓN (IDENTIDAD CORPORATIVA CEVECO · INICIAL 25%) -->
   <header class="bg-gradient-to-r from-ceveco-dark via-ceveco-navy to-ceveco-dark text-white sticky top-0 z-30 shadow-xl border-b-2 border-ceveco-red">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-3.5">
       <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
@@ -102,9 +102,9 @@
           </div>
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <h1 id="headerCompanyName" class="text-base sm:text-xl font-extrabold tracking-tight text-white truncate">CEVECO</h1>
+              <h1 id="headerCompanyName" class="text-base sm:text-xl font-extrabold tracking-tight text-white truncate">CEVECO MOTOS</h1>
               <span class="px-2 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-ceveco-red text-white rounded-full shadow-xs">
-                Inicial 25% · Lista Propia
+                Inicial 25%
               </span>
               <span id="cloudStatusBadge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
                 Conectando...
@@ -149,7 +149,7 @@
         <!-- Bloque Izquierdo: Buscador y Ordenamiento -->
         <div class="lg:col-span-6 space-y-2.5 sm:space-y-3">
           <label for="searchInput" class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-ceveco-navy">
-            Buscar producto o referencia
+            Buscar motocicleta, referencia o marca
           </label>
           <div class="relative">
             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
@@ -160,7 +160,7 @@
             <input 
               type="text" 
               id="searchInput" 
-              placeholder="Ej: 32K88, Nevera No Frost, Honda XR, Colchón..." 
+              placeholder="Ej: XR150, CB 125F, V-Strom, GSX, Wave..." 
               class="w-full pl-11 pr-10 py-2.5 sm:py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ceveco-red focus:bg-white transition"
             />
             <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
@@ -189,14 +189,14 @@
           <div class="absolute top-0 right-0 w-32 h-32 bg-ceveco-red/10 rounded-full -mr-10 -mt-10 pointer-events-none"></div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3 relative">
             <div>
-              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-400">Simulador de Crédito Global</span>
+              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-400">Simulador de Crédito Global (25%)</span>
               <h2 class="text-sm sm:text-lg font-bold text-white flex items-center gap-2 mt-0.5">
                 Plazo seleccionado: 
                 <span id="selectedMonthsDisplay" class="px-2.5 py-0.5 rounded-lg bg-ceveco-red text-white font-extrabold text-sm sm:text-lg shadow-xs">12 meses</span>
               </h2>
             </div>
             <div class="text-right">
-              <span class="block text-[11px] text-slate-300">Inicial: <strong class="text-amber-300">25% Contado</strong></span>
+              <span class="block text-[11px] text-slate-300">Inicial: <strong class="text-white">25% Contado</strong></span>
               <span class="block text-[11px] text-slate-300">Factor aplicado: <strong id="selectedFactorDisplay" class="text-amber-300">101</strong></span>
             </div>
           </div>
@@ -233,7 +233,7 @@
     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
       <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-ceveco-navy">Filtrar por Marca</span>
       <div class="flex items-center gap-2">
-        <!-- Selector Vista Tarjetas vs Tabla 4 Columnas -->
+        <!-- Selector Vista Tarjetas vs Tabla -->
         <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-200 shadow-xs">
           <button id="viewCardsBtn" onclick="setViewMode('cards')" class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-navy text-white transition">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -259,22 +259,22 @@
     </div>
   </section>
 
-  <!-- GRILLA DE PRODUCTOS / VISTA TABLA 4 COLUMNAS -->
+  <!-- GRILLA DE PRODUCTOS / VISTA TABLA -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-16 w-full flex-1">
     <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
       <!-- Tarjetas de producto generadas por JS -->
     </div>
 
-    <!-- Vista Tabla de 4 Columnas Exactas -->
+    <!-- Vista Tabla -->
     <div id="productsTableWrapper" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="bg-ceveco-dark text-white text-[11px] uppercase tracking-wider border-b-2 border-ceveco-red">
-              <th class="px-4 py-3.5 font-extrabold w-44">Col 1 · Referencia</th>
-              <th class="px-4 py-3.5 font-extrabold">Col 2 · Detalle del Producto</th>
-              <th class="px-4 py-3.5 font-extrabold text-right w-64">Col 3 · Crédito (<span class="table-months-label">12</span>m) & Credicontado</th>
-              <th class="px-4 py-3.5 font-extrabold text-right w-44">Col 4 · Especial Contado</th>
+              <th class="px-4 py-3.5 font-extrabold w-44">Referencia</th>
+              <th class="px-4 py-3.5 font-extrabold">Detalle del Producto</th>
+              <th class="px-4 py-3.5 font-extrabold text-right w-64">CONTADO · Crédito (<span class="table-months-label">12</span>m) & Credicontado</th>
+              <th class="px-4 py-3.5 font-extrabold text-right w-44">Especial / Promoción</th>
               <th class="px-4 py-3.5 font-extrabold text-center w-24">Cotizar</th>
             </tr>
           </thead>
@@ -303,7 +303,6 @@
   <!-- MODAL 1: TABLA COMPLETA DE FINANCIACIÓN DEL PRODUCTO (3 A 18 MESES) -->
   <div id="detailModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Cabecera Modal -->
       <div class="bg-gradient-to-r from-ceveco-dark to-ceveco-navy text-white px-4 sm:px-6 py-4 flex items-start justify-between gap-4 border-b-2 border-ceveco-red">
         <div>
           <div class="flex items-center gap-2 mb-1">
@@ -319,16 +318,14 @@
         </button>
       </div>
 
-      <!-- Cuerpo Modal -->
       <div class="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5">
-        <!-- Resumen Financiero -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
           <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
             <span class="block text-[10px] font-bold uppercase text-emerald-700">Especial Contado</span>
             <span id="modalPromoPrice" class="text-base sm:text-lg font-extrabold text-emerald-700">$0</span>
           </div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="block text-[10px] font-bold uppercase text-slate-500">Base Financiación</span>
+            <span class="block text-[10px] font-bold uppercase text-slate-500">CONTADO (Financiar)</span>
             <span id="modalBasePrice" class="text-base sm:text-lg font-bold text-slate-800">$0</span>
           </div>
           <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
@@ -343,9 +340,8 @@
           </div>
         </div>
 
-        <!-- Tabla de 3 a 18 cuotas -->
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-ceveco-navy mb-2.5">Plan de Cuotas Mensuales (3 a 18 meses · Saldo 75%)</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-ceveco-navy mb-2.5">Plan de Cuotas Mensuales (3 a 18 meses)</h4>
           <div class="border border-slate-200 rounded-xl overflow-hidden">
             <table class="w-full text-xs sm:text-sm text-left">
               <thead class="bg-slate-100 text-slate-700 text-xs uppercase font-bold">
@@ -356,15 +352,12 @@
                   <th class="px-3 sm:px-4 py-2.5 text-right">Acción</th>
                 </tr>
               </thead>
-              <tbody id="modalInstallmentsTable" class="divide-y divide-slate-200">
-                <!-- Filas generadas dinámicamente -->
-              </tbody>
+              <tbody id="modalInstallmentsTable" class="divide-y divide-slate-200"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- Footer Modal -->
       <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
         <button onclick="closeDetailModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition">
           Cerrar
@@ -376,16 +369,15 @@
   <!-- MODAL 2: ADMINISTRADOR / ACTUALIZAR LISTAS DESDE PDF O CSV -->
   <div id="adminModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Cabecera -->
       <div class="bg-gradient-to-r from-ceveco-dark to-slate-800 text-white px-6 py-4 flex items-center justify-between">
         <div>
           <h3 class="text-lg font-bold flex items-center gap-2">
             <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            Actualizar Listas de Precios (PDF / Pegar Tabla)
+            Actualizar Listas de Precios · Inicial 25% (Lista Propia)
           </h3>
-          <p class="text-xs text-slate-300">Sube tus archivos PDF de CEVECO o pega las filas para actualizar precios al instante en vivo.</p>
+          <p class="text-xs text-slate-300">Toma automáticamente la columna titulada "CONTADO" como valor base para financiar al 25% de inicial.</p>
         </div>
         <button onclick="closeAdminModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -394,7 +386,6 @@
         </button>
       </div>
 
-      <!-- Pestañas del Administrador -->
       <div class="border-b border-slate-200 px-6 bg-slate-50 flex flex-wrap gap-4 text-sm font-semibold">
         <button onclick="switchAdminTab('upload')" id="tabBtnUpload" class="py-3 border-b-2 border-sky-600 text-sky-700">
           1. Importar PDF / Texto
@@ -410,7 +401,6 @@
         </button>
       </div>
 
-      <!-- Contenido Pestañas -->
       <div class="p-6 overflow-y-auto flex-1 space-y-5">
         
         <!-- TAB 1: IMPORTAR PDF / TEXTO -->
@@ -418,7 +408,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Marca del Archivo</label>
-              <input type="text" id="importBrandInput" value="" oninput="syncPendingBrandAndCategory()" placeholder="Ej: SUZUKI, CHALLENGER, LG, HACEB..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold uppercase focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              <input type="text" id="importBrandInput" value="" oninput="syncPendingBrandAndCategory()" placeholder="Ej: SUZUKI, HONDA, HERO, TVS..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold uppercase focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Categoría por Defecto</label>
@@ -434,7 +424,6 @@
             </div>
           </div>
 
-          <!-- Zona de Carga PDF -->
           <div class="border-2 border-dashed border-sky-300 bg-sky-50/50 rounded-2xl p-5 text-center">
             <input type="file" id="pdfFileInput" accept=".pdf,.csv,.txt" class="hidden" onchange="handleFileUpload(event)" />
             <label for="pdfFileInput" class="cursor-pointer flex flex-col items-center">
@@ -444,11 +433,10 @@
                 </svg>
               </div>
               <span class="text-sm font-bold text-sky-800">Haz clic aquí para seleccionar un archivo PDF o CSV</span>
-              <span class="text-xs text-slate-500 mt-1">Extraerá automáticamente: Col 1 (Ref) | Col 2 (Detalle) | Col 3 (Contado) | Col 4 (Promoción)</span>
+              <span class="text-xs text-slate-500 mt-1">Detecta la columna "CONTADO" como valor base de financiación al 25%</span>
             </label>
           </div>
 
-          <!-- Área de texto para pegar o revisar -->
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="text-xs font-bold uppercase text-slate-600">O pega aquí líneas de tabla (separadas por | o tabulación)</label>
@@ -456,17 +444,16 @@
                 Procesar texto en vista previa →
               </button>
             </div>
-            <textarea id="rawImportText" rows="4" placeholder="Ejemplo: 32K88 T2 NG | Televisor 32 LED HD | 610.000 | 555.000" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
+            <textarea id="rawImportText" rows="4" placeholder="Ejemplo: XR 150L 2.0 | Motocicleta Honda XR 150L 2027 | 10.790.000 | 10.590.000" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
           </div>
 
-          <!-- Vista Previa de Productos Detectados -->
           <div id="previewSection" class="hidden space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h4 class="text-xs font-bold uppercase text-emerald-700">
                   Productos detectados listos para importar (<span id="previewCount">0</span>)
                 </h4>
-                <p class="text-[11px] text-slate-500">La Columna 1 (REF) se copió exactamente del PDF. Puedes editar cualquier celda si deseas.</p>
+                <p class="text-[11px] text-slate-500">El valor de la columna <strong>CONTADO</strong> se usará como base para calcular el 25% de inicial.</p>
               </div>
               <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
                 <input type="checkbox" id="replaceBrandCheckbox" class="rounded text-sky-600 focus:ring-sky-500">
@@ -481,8 +468,8 @@
                     <th class="px-3 py-2">Col 2 · Detalle</th>
                     <th class="px-3 py-2 w-28">Marca</th>
                     <th class="px-3 py-2 w-32">Categoría</th>
-                    <th class="px-3 py-2 text-right">Col 3 · Contado</th>
-                    <th class="px-3 py-2 text-right">Col 4 · Promoción</th>
+                    <th class="px-3 py-2 text-right">CONTADO (Financiar)</th>
+                    <th class="px-3 py-2 text-right">Promoción / Esp.</th>
                   </tr>
                 </thead>
                 <tbody id="previewTableBody" class="divide-y divide-slate-200"></tbody>
@@ -500,37 +487,37 @@
         <div id="adminTabManual" class="hidden space-y-4">
           <form id="manualProductForm" onsubmit="handleManualAdd(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Referencia (Col 1) *</label>
-              <input type="text" id="manRef" required placeholder="Ej: 55KG85" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Referencia *</label>
+              <input type="text" id="manRef" required placeholder="Ej: DL 650 XT" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Marca *</label>
-              <input type="text" id="manBrand" required placeholder="Ej: CHALLENGER" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm uppercase focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              <input type="text" id="manBrand" required placeholder="Ej: SUZUKI" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm uppercase focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Detalle del Producto (Col 2) *</label>
-              <input type="text" id="manDetail" required placeholder="Ej: Televisor 55 4K Google TV con Bluetooth y control por voz" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Detalle del Producto *</label>
+              <input type="text" id="manDetail" required placeholder="Ej: Motocicleta Suzuki V-Strom 650 XT Modelo 2027" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Categoría *</label>
               <select id="manCategory" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <option value="Motos">Motos</option>
                 <option value="Televisores">Televisores</option>
                 <option value="Neveras y Congeladores">Neveras y Congeladores</option>
                 <option value="Lavadoras">Lavadoras</option>
                 <option value="Estufas y Hogar">Estufas y Hogar</option>
-                <option value="Motos">Motos</option>
                 <option value="Colchones y Muebles">Colchones y Muebles</option>
                 <option value="Herramientas y Audio">Herramientas y Audio</option>
               </select>
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Contado / Crédito (Col 3) *</label>
-                <input type="number" id="manContado" required min="1000" step="100" placeholder="1815000" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">CONTADO (Base Financiar) *</label>
+                <input type="number" id="manContado" required min="1000" step="100" placeholder="52555000" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
               </div>
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Promoción / Esp. (Col 4) *</label>
-                <input type="number" id="manPromo" required min="1000" step="100" placeholder="1645000" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Promoción / Esp. *</label>
+                <input type="number" id="manPromo" required min="1000" step="100" placeholder="49850000" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
               </div>
             </div>
             <div class="sm:col-span-2 flex justify-end pt-2">
@@ -555,7 +542,7 @@
                   <span id="previewBrandLogoEmpty" class="text-[10px] font-bold text-slate-300">LOGO</span>
                 </div>
                 <div>
-                  <span id="previewBrandNameText" class="block text-sm font-extrabold">CEVECO</span>
+                  <span id="previewBrandNameText" class="block text-sm font-extrabold">CEVECO MOTOS</span>
                   <span class="block text-[10px] text-amber-300 font-semibold">Inicial 25%</span>
                 </div>
               </div>
@@ -564,7 +551,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nombre en Cabecera</label>
-                <input type="text" id="brandNameInput" value="CEVECO" placeholder="Ej: CEVECO RIOSUCIO" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <input type="text" id="brandNameInput" value="CEVECO MOTOS" placeholder="Ej: CEVECO MOTOS" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-sky-500 focus:outline-none">
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Subir Imagen de Logo</label>
@@ -594,9 +581,8 @@
           </div>
         </div>
 
-        <!-- TAB 4: RESPALDO Y REINICIO -->
+        <!-- TAB 4: LISTAS Y NUBE -->
         <div id="adminTabManage" class="hidden space-y-4">
-          <!-- Configuración Sincronización en la Nube (Firebase) -->
           <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
@@ -604,10 +590,10 @@
                   <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
                   </svg>
-                  Base de Datos Independiente en la Nube (Inicial 25%)
+                  Base de Datos Independiente · Inicial 25% (Firebase)
                 </h4>
                 <p class="text-xs text-sky-800 mt-0.5">
-                  Esta aplicación usa su propia ruta exclusiva (<code class="bg-white/80 px-1.5 py-0.5 rounded font-mono text-[11px]">ceveco_public/catalog_25</code>), totalmente independiente del cotizador del 20%.
+                  Sincroniza tu lista propia y logo en un espacio separado (<code class="bg-white/80 px-1.5 py-0.5 rounded font-mono text-[11px]">ceveco_public/catalog_25</code>) para no mezclarse con el catálogo del 20%.
                 </p>
               </div>
               <span id="cloudModalStatus" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
@@ -633,7 +619,6 @@
             </div>
           </div>
 
-          <!-- Cambiar Clave (PIN) del Propietario -->
           <div class="p-4 rounded-xl bg-slate-900 text-white space-y-3">
             <div>
               <h4 class="text-sm font-bold text-amber-300 flex items-center gap-1.5">
@@ -652,7 +637,6 @@
             </div>
           </div>
 
-          <!-- Eliminar Archivo PDF o Marca Completa -->
           <div class="p-4 rounded-xl bg-rose-50/80 border border-rose-200 space-y-3">
             <div>
               <h4 class="text-sm font-bold text-rose-900 flex items-center gap-1.5">
@@ -661,13 +645,11 @@
                 </svg>
                 Eliminar Archivo / Lista Completa
               </h4>
-              <p class="text-xs text-rose-700 mt-0.5">Selecciona un archivo PDF cargado o una marca completa para eliminar todos sus productos del catálogo.</p>
+              <p class="text-xs text-rose-700 mt-0.5">Selecciona un archivo PDF cargado o una marca completa para eliminar todos sus productos.</p>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2">
-              <select id="deleteTargetSelect" onchange="resetDeleteConfirmation()" class="flex-1 px-3 py-2 bg-white border border-rose-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500">
-                <!-- Se llena dinámicamente con los archivos y marcas -->
-              </select>
+              <select id="deleteTargetSelect" onchange="resetDeleteConfirmation()" class="flex-1 px-3 py-2 bg-white border border-rose-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
               <button id="deleteFileBtn" type="button" onclick="handleDeleteFileClick()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition shrink-0 flex items-center justify-center gap-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -682,21 +664,11 @@
 
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h4 class="text-sm font-bold text-slate-800">Exportar Base de Datos Actual (CSV)</h4>
-              <p class="text-xs text-slate-500">Descarga todo el catálogo actualizado en formato compatible con Excel.</p>
+              <h4 class="text-sm font-bold text-slate-800">Exportar Lista Propia Actual (CSV)</h4>
+              <p class="text-xs text-slate-500">Descarga todo tu catálogo de inicial 25% en formato compatible con Excel.</p>
             </div>
             <button onclick="exportCatalogCSV()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shrink-0">
               Descargar CSV
-            </button>
-          </div>
-
-          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h4 class="text-sm font-bold text-amber-900">Restaurar Catálogo Inicial CEVECO</h4>
-              <p class="text-xs text-amber-700">Vuelve a cargar los productos originales de tus listas PDF precargadas.</p>
-            </div>
-            <button onclick="restoreDefaultCatalog()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0">
-              Restaurar Originales
             </button>
           </div>
         </div>
@@ -717,16 +689,13 @@
         </button>
       </div>
       <p class="text-sm text-slate-600">
-        Comparte este enlace con tus asesores o clientes para que puedan filtrar productos y calcular cuotas (con <strong>25% de inicial</strong>) de 3 a 18 meses al instante:
+        Comparte este enlace para cotizar motocicletas y productos con cuota inicial del 25% de 3 a 18 meses:
       </p>
       <div class="flex items-center gap-2">
         <input type="text" id="shareUrlInput" readonly class="flex-1 px-3 py-2.5 bg-slate-100 border border-slate-300 rounded-xl text-xs font-mono text-slate-700">
         <button onclick="copyShareUrl()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shrink-0">
           Copiar Link
         </button>
-      </div>
-      <div class="pt-2 border-t border-slate-100 text-xs text-slate-500">
-        <strong>Sincronización Activa:</strong> Todos los cambios que publiques desde "Actualizar Listas (PDF)" se verán en tiempo real en este enlace.
       </div>
     </div>
   </div>
@@ -771,9 +740,8 @@
 
   <script>
     // =========================================================================
-    // 1. TABLA OFICIAL DE FACTORES DE FINANCIACIÓN (3 A 18 CUOTAS · INICIAL 25%)
+    // 1. TABLA OFICIAL DE FACTORES DE FINANCIACIÓN (3 A 18 CUOTAS)
     // =========================================================================
-    const DOWN_PAYMENT_RATE = 0.25;
     const FINANCING_FACTORS = {
       3: 354,
       4: 269,
@@ -794,32 +762,31 @@
     };
 
     // =========================================================================
-    // 2. CATÁLOGO INICIAL PRECARGADO (MOTOS Y ELECTRODOMÉSTICOS CEVECO)
+    // 2. CATÁLOGO INICIAL DE EJEMPLO (LISTA PROPIA INICIAL 25%)
     // =========================================================================
     const DEFAULT_PRODUCTS = [
-      // HONDA
-      { id: 'ho-1', ref: 'WAVE 110S CBS', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda Wave 110S CBS Modelo 2027', contado: 7990000, promocion: 7790000 },
-      { id: 'ho-2', ref: 'CB 100', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda CB 100 Modelo 2026', contado: 5700000, promocion: 5500000 },
-      { id: 'ho-3', ref: 'CB 125F 2.0 MAX', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda CB 125F 2.0 MAX Modelo 2027', contado: 7230000, promocion: 7030000 },
-      { id: 'ho-4', ref: 'CB 125 DLX MAX 2.0', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda CB 125 DLX MAX 2.0 Modelo 2027', contado: 7300000, promocion: 7100000 },
-      { id: 'ho-5', ref: 'CB 125 Hornet', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda CB 125 Hornet Modelo 2027', contado: 8490000, promocion: 8290000 },
-      { id: 'ho-6', ref: 'CB190R 2.0', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda CB190R 2.0 Modelo 2027', contado: 12790000, promocion: 12590000 },
-      { id: 'ho-7', ref: 'CB 300 F', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda CB 300 F Modelo 2027', contado: 17000000, promocion: 16800000 },
-      { id: 'ho-8', ref: 'DIO 110 STD', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Scooter Honda DIO 110 STD Modelo 2027', contado: 7590000, promocion: 7390000 },
-      { id: 'ho-9', ref: 'DIO 110 DLX', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Scooter Honda DIO 110 DLX Modelo 2027', contado: 7740000, promocion: 7540000 },
-      { id: 'ho-10', ref: 'NAVI 2.0', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda NAVI 2.0 Modelo 2027', contado: 7490000, promocion: 7290000 },
-      { id: 'ho-11', ref: 'NAVI MIX 2.0', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda NAVI MIX 2.0 Modelo 2027', contado: 7790000, promocion: 7590000 },
-      { id: 'ho-12', ref: 'PCX 160 2.0', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Scooter Honda PCX 160 2.0 Modelo 2027', contado: 15000000, promocion: 14800000 },
-      { id: 'ho-13', ref: 'XR 150L 2.0', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Doble Propósito Honda XR 150L 2.0 Modelo 2027', contado: 10790000, promocion: 10590000 },
-      { id: 'ho-14', ref: 'XR 190L 2.0', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Doble Propósito Honda XR 190L 2.0 Modelo 2027', contado: 14200000, promocion: 14000000 },
-      { id: 'ho-15', ref: 'XR 300L Tornado', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda XR 300L Tornado Modelo 2027', contado: 30690000, promocion: 30490000 },
-      { id: 'ho-16', ref: 'NX 190 2.0 (2026)', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda NX 190 2.0 Modelo 2026', contado: 14790000, promocion: 14590000 },
-      { id: 'ho-17', ref: 'NX 190 2.0 (2027)', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda NX 190 2.0 Modelo 2027', contado: 14890000, promocion: 14690000 },
-      { id: 'ho-18', ref: 'XBLADE', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda XBLADE Modelo 2027', contado: 10490000, promocion: 10290000 }
+      { id: 'm25-1', ref: 'WAVE 110S CBS', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda Wave 110S CBS Modelo 2027', contado: 7990000, promocion: 7790000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-2', ref: 'CB 100', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda CB 100 Modelo 2026', contado: 5700000, promocion: 5500000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-3', ref: 'CB 125F 2.0 MAX', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda CB 125F 2.0 MAX Modelo 2027', contado: 7230000, promocion: 7030000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-4', ref: 'CB 125 DLX MAX 2.0', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda CB 125 DLX MAX 2.0 Modelo 2027', contado: 7300000, promocion: 7100000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-5', ref: 'CB 125 Hornet', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda CB 125 Hornet Modelo 2027', contado: 8490000, promocion: 8290000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-6', ref: 'CB190R 2.0', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda CB190R 2.0 Modelo 2027', contado: 12790000, promocion: 12590000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-7', ref: 'CB 300 F', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda CB 300 F Modelo 2027', contado: 17000000, promocion: 16800000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-8', ref: 'DIO 110 STD', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Scooter Honda DIO 110 STD Modelo 2027', contado: 7590000, promocion: 7390000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-9', ref: 'DIO 110 DLX', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Scooter Honda DIO 110 DLX Modelo 2027', contado: 7740000, promocion: 7540000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-10', ref: 'NAVI 2.0', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda NAVI 2.0 Modelo 2027', contado: 7490000, promocion: 7290000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-11', ref: 'NAVI MIX 2.0', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda NAVI MIX 2.0 Modelo 2027', contado: 7790000, promocion: 7590000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-12', ref: 'PCX 160 2.0', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Scooter Honda PCX 160 2.0 Modelo 2027', contado: 15000000, promocion: 14800000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-13', ref: 'XR 150L 2.0', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Doble Propósito Honda XR 150L 2.0 Modelo 2027', contado: 10790000, promocion: 10590000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-14', ref: 'XR 190L 2.0', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Doble Propósito Honda XR 190L 2.0 Modelo 2027', contado: 14200000, promocion: 14000000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-15', ref: 'XR 300L Tornado', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda XR 300L Tornado Modelo 2027', contado: 30690000, promocion: 30490000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-16', ref: 'NX 190 2.0 (2026)', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda NX 190 2.0 Modelo 2026', contado: 14790000, promocion: 14590000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-17', ref: 'NX 190 2.0 (2027)', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda NX 190 2.0 Modelo 2027', contado: 14890000, promocion: 14690000, sourceFile: 'Lista Base Motos' },
+      { id: 'm25-18', ref: 'XBLADE', marca: 'HONDA', categoria: 'Motos', detalle: 'Motocicleta Honda XBLADE Modelo 2027', contado: 10490000, promocion: 10290000, sourceFile: 'Lista Base Motos' }
     ];
 
     // =========================================================================
-    // 3. ESTADO DE LA APLICACIÓN Y CREDENCIALES FIREBASE
+    // 3. ESTADO DE LA APLICACIÓN Y CREDENCIALES FIREBASE (COLECCIÓN PROPIA 25%)
     // =========================================================================
     let products = [];
     let selectedMonths = 12;
@@ -944,7 +911,7 @@
     }
 
     // =========================================================================
-    // 4. UTILIDADES FINANCIERAS Y DE FORMATO (CUOTA INICIAL 25%)
+    // 4. UTILIDADES FINANCIERAS Y DE FORMATO (CUOTA INICIAL 25% EDITABLE)
     // =========================================================================
     function formatCOP(value) {
       return new Intl.NumberFormat('es-CO', {
@@ -954,23 +921,14 @@
       }).format(Math.round(value));
     }
 
-    /**
-     * Redondea cualquier valor al siguiente millar superior (ej: 231.400 -> 232.000).
-     */
     function roundUpToNextThousand(value) {
       if (value <= 0) return 0;
       return Math.ceil(value / 1000) * 1000;
     }
 
-    /**
-     * Calcula la financiación exacta sobre el Precio Base Contado (Columna 3):
-     * - Si el usuario no ha editado la inicial, usa el 25% establecido.
-     * - Si editó la inicial, usa ese monto y calcula el saldo restante.
-     * - Cuota mensual = ((Saldo / 1000) * factor[meses]) aproximada al siguiente millar.
-     */
     function calculateFinancing(contadoPrice, months, customInitial = null) {
       const factor = FINANCING_FACTORS[months] || FINANCING_FACTORS[12];
-      const defaultDownPayment = Math.round(contadoPrice * DOWN_PAYMENT_RATE);
+      const defaultDownPayment = Math.round(contadoPrice * 0.25);
       const hasCustom = customInitial !== null && !isNaN(customInitial) && customInitial >= 0;
       const downPayment = hasCustom ? Math.min(Math.round(customInitial), contadoPrice) : defaultDownPayment;
       const financedBalance = Math.max(0, contadoPrice - downPayment);
@@ -1013,12 +971,10 @@
     // =========================================================================
     const STORAGE_KEY = 'ceveco_cotizador_25_catalog_v1';
     const BRANDING_KEY = 'ceveco_branding_25_v1';
-    const CLOUD_CFG_KEY = 'ceveco_firebase_cfg_v1';
-    const CLOUD_COLLECTION = 'ceveco_public';
-    const CLOUD_DOC_ID = 'catalog_25';
+    const CLOUD_CFG_KEY = 'ceveco_firebase_25_cfg_v1';
 
     let brandingConfig = {
-      companyName: 'CEVECO',
+      companyName: 'CEVECO MOTOS',
       logoData: ''
     };
 
@@ -1042,7 +998,7 @@
     }
 
     function applyBrandingUI() {
-      const name = brandingConfig.companyName || 'CEVECO';
+      const name = brandingConfig.companyName || 'CEVECO MOTOS';
       const logo = brandingConfig.logoData || '';
 
       const headerTitle = document.getElementById('headerCompanyName');
@@ -1088,7 +1044,7 @@
         const saved = JSON.parse(localStorage.getItem(BRANDING_KEY) || 'null');
         if (saved && typeof saved === 'object') {
           brandingConfig = {
-            companyName: saved.companyName || 'CEVECO',
+            companyName: saved.companyName || 'CEVECO MOTOS',
             logoData: saved.logoData || ''
           };
         }
@@ -1147,7 +1103,7 @@
     }
 
     function saveBrandingSettings() {
-      const nameVal = (document.getElementById('brandNameInput').value || 'CEVECO').trim();
+      const nameVal = (document.getElementById('brandNameInput').value || 'CEVECO MOTOS').trim();
       brandingConfig.companyName = nameVal;
       localStorage.setItem(BRANDING_KEY, JSON.stringify(brandingConfig));
       applyBrandingUI();
@@ -1210,10 +1166,9 @@
         }
         firestoreDb = firebase.firestore();
 
-        // Escucha en tiempo real del catálogo y logo exclusivos para Inicial 25%
-        firestoreDb.collection(CLOUD_COLLECTION).doc(CLOUD_DOC_ID).onSnapshot(
+        firestoreDb.collection('ceveco_public').doc('catalog_25').onSnapshot(
           (docSnap) => {
-            updateCloudStatusUI(true, 'Nube 25% en Vivo');
+            updateCloudStatusUI(true, 'Nube en Vivo');
             if (docSnap.exists) {
               const data = docSnap.data();
               if (data && data.ownerPin) {
@@ -1222,13 +1177,13 @@
               }
               if (data && data.branding) {
                 brandingConfig = {
-                  companyName: data.branding.companyName || 'CEVECO',
+                  companyName: data.branding.companyName || 'CEVECO MOTOS',
                   logoData: data.branding.logoData || ''
                 };
                 localStorage.setItem(BRANDING_KEY, JSON.stringify(brandingConfig));
                 applyBrandingUI();
               }
-              if (data && Array.isArray(data.products) && data.products.length > 0) {
+              if (data && Array.isArray(data.products)) {
                 products = data.products;
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
                 populateFilters();
@@ -1253,15 +1208,14 @@
     async function pushProductsToCloud(list, silent = false) {
       if (!firestoreDb) return false;
       try {
-        await firestoreDb.collection(CLOUD_COLLECTION).doc(CLOUD_DOC_ID).set({
+        await firestoreDb.collection('ceveco_public').doc('catalog_25').set({
           products: list,
           branding: brandingConfig,
           ownerPin: ownerPin,
-          downPaymentPercent: 25,
           updatedAt: Date.now()
         });
         if (!silent) {
-          showToast('Lista (25%) y configuración sincronizadas en la nube', 'success');
+          showToast('Lista propia y logo sincronizados en la nube', 'success');
         }
         return true;
       } catch (e) {
@@ -1295,7 +1249,7 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
+          if (Array.isArray(parsed)) {
             products = parsed;
             return;
           }
@@ -1365,12 +1319,8 @@
     }
 
     // =========================================================================
-    // 7. RENDERIZADO DE TARJETAS Y TABLA DE 4 COLUMNAS
+    // 7. RENDERIZADO DE TARJETAS Y TABLA
     // =========================================================================
-    /**
-     * Normaliza cadenas eliminando tildes, espacios, guiones, puntos y barras
-     * para permitir búsquedas flexibles de referencias (ej: "xr150" == "XR 150-L").
-     */
     function normalizeSearchCompact(text) {
       return String(text || '')
         .toLowerCase()
@@ -1405,9 +1355,7 @@
         const compactTarget = normalizeSearchCompact(combinedText);
         const wordsTarget = normalizeSearchWords(combinedText);
 
-        // Coincidencia directa ignorando espacios, guiones o signos (ej: "cb125f" o "xr-150")
         const matchCompact = compactQ.length > 0 && compactTarget.includes(compactQ);
-        // Coincidencia por palabras clave en cualquier orden (ej: "honda 150 doble")
         const matchTokens = queryTokens.length > 0 && queryTokens.every(token =>
           wordsTarget.includes(token) || compactTarget.includes(token)
         );
@@ -1477,7 +1425,7 @@
                 ${escapeHtml(product.detalle)}
               </td>
               <td class="px-4 py-3 align-top text-right">
-                <div class="text-xs font-semibold text-slate-600">Valor Financiación: <strong class="text-slate-900">${formatCOP(product.contado)}</strong></div>
+                <div class="text-xs font-semibold text-slate-600">CONTADO (Financiar): <strong class="text-slate-900">${formatCOP(product.contado)}</strong></div>
                 <div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900">
                   <span>Credicontado (÷ 3):</span>
                   <span>3 × ${formatCOP(fin.credicontadoInstallment)}</span>
@@ -1533,17 +1481,15 @@
         return `
           <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-ceveco-red/50 transition-all flex flex-col justify-between overflow-hidden">
             <div class="p-4 sm:p-5 pb-3">
-              <!-- Encabezado Marca y Referencia (Columna 1 exacta del PDF) -->
               <div class="flex items-center justify-between gap-2 mb-2.5">
                 <span class="px-2.5 py-0.5 rounded-lg bg-ceveco-navy text-white text-[11px] font-extrabold tracking-wide uppercase">
                   ${escapeHtml(product.marca)}
                 </span>
-                <span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-md truncate max-w-[65%]" title="Referencia PDF: ${escapeHtml(product.ref)}">
+                <span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-md truncate max-w-[65%]" title="Referencia: ${escapeHtml(product.ref)}">
                   REF: ${escapeHtml(product.ref)}
                 </span>
               </div>
 
-              <!-- Descripción del Producto (Columna 2 del PDF) -->
               <h3 class="text-sm font-semibold text-slate-800 leading-snug line-clamp-3 min-h-[3.5rem]" title="${escapeHtml(product.detalle)}">
                 ${escapeHtml(product.detalle)}
               </h3>
@@ -1552,9 +1498,8 @@
               </span>
             </div>
 
-            <!-- Bloque de Precios: Columna 4 (Promoción), Credicontado (÷ 3) y Columna 3 (Crédito 25%) -->
             <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 space-y-2.5 sm:space-y-3">
-              <!-- Columna 4: Precio Especial Contado -->
+              <!-- Precio Especial Contado -->
               <div class="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200/90 flex items-center justify-between gap-2">
                 <div>
                   <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
@@ -1571,10 +1516,10 @@
                 ` : ''}
               </div>
 
-              <!-- Columna 3: Valor Financiación + Credicontado (÷ 3) + Crédito 25% -->
+              <!-- Valor Financiación (CONTADO) + Credicontado (÷ 3) + Crédito 25% -->
               <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
                 <div class="flex items-center justify-between text-xs bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/80">
-                  <span class="text-slate-600 font-semibold">Valor Financiación (Lista):</span>
+                  <span class="text-slate-600 font-semibold">CONTADO (Financiar):</span>
                   <span class="font-extrabold text-ceveco-dark">${formatCOP(product.contado)}</span>
                 </div>
 
@@ -1797,7 +1742,7 @@
       const months = customMonths || selectedMonths;
       const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
       const fin = calculateFinancing(product.contado, months, customIni);
-      const companyTitle = (brandingConfig.companyName || 'CEVECO').toUpperCase();
+      const companyTitle = (brandingConfig.companyName || 'CEVECO MOTOS').toUpperCase();
       const iniLabel = fin.isCustomDownPayment ? 'Cuota Inicial' : 'Cuota Inicial (25%)';
 
       const text = [
@@ -1805,7 +1750,7 @@
         `• *Ref:* ${product.ref}`,
         `• *Producto:* ${product.detalle}`,
         `• *Precio Especial Contado:* ${formatCOP(product.promocion)}`,
-        `• *Valor Financiación:* ${formatCOP(product.contado)}`,
+        `• *Valor Financiación (CONTADO):* ${formatCOP(product.contado)}`,
         `• *Credicontado (÷ 3):* 3 cuotas de ${formatCOP(fin.credicontadoInstallment)}`,
         `• *Plan Crédito (${months} meses):*`,
         `   - ${iniLabel}: ${formatCOP(fin.downPayment)}`,
@@ -1887,7 +1832,7 @@
       }
 
       if (file.name.toLowerCase().endsWith('.pdf')) {
-        showToast('Leyendo archivo PDF con precisión de columnas...', 'info');
+        showToast('Leyendo archivo PDF con agrupación espacial de celdas...', 'info');
         try {
           const arrayBuffer = await file.arrayBuffer();
           const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
@@ -1897,7 +1842,7 @@
             const page = await pdf.getPage(pageNum);
             const textContent = await page.getTextContent();
 
-            const items = textContent.items
+            const rawItems = textContent.items
               .filter(it => it.str && it.str.trim().length > 0)
               .map(it => ({
                 str: it.str.trim(),
@@ -1905,66 +1850,111 @@
                 y: Math.round(it.transform[5])
               }));
 
-            let col2MinX = null;
-            let col3MinX = null;
-            for (const it of items) {
-              const u = it.str.toUpperCase();
-              if ((u.includes('DETALLE') || u.includes('DESCRIPCI') || u.includes('CARACTER')) && it.x > 60 && it.x < 350) {
-                col2MinX = it.x - 12;
+            let contadoColX = null;
+            let promoColX = null;
+
+            const isNoiseItem = (s) => {
+              const u = s.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+              return (
+                u.includes('REFERENCIA') ||
+                u.includes('DESCRIPCI') ||
+                u.includes('CARACTERISTICA') ||
+                u.includes('PROMOCION') ||
+                u.includes('LISTA DE PRECIOS') ||
+                u === 'CONTADO' ||
+                u === 'PRECIO' ||
+                u === 'FOTO' ||
+                u === 'IMAGEN' ||
+                /^PAGINA\s+\d+/.test(u)
+              );
+            };
+
+            for (const it of rawItems) {
+              const u = it.str.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+              if (u.includes('CONTADO') && !u.includes('CREDI') && it.x > 200) {
+                contadoColX = it.x;
               }
-              if ((u.includes('CONTADO') || u.includes('LISTA')) && it.x > 250) {
-                col3MinX = it.x - 25;
+              if ((u.includes('PROMOCION') || u.includes('ESPECIAL') || u.includes('BONO')) && it.x > 200) {
+                promoColX = it.x;
               }
             }
 
-            items.sort((a, b) => b.y - a.y || a.x - b.x);
-            const rows = [];
-            for (const item of items) {
-              const existingRow = rows.find(r => Math.abs(r.y - item.y) <= 5);
-              if (existingRow) {
-                existingRow.cells.push(item);
+            const items = rawItems.filter(it => !isNoiseItem(it.str));
+
+            // 1. Detectar columnas de precios en esta página
+            const priceItems = items.filter(it => /^\$?\s*\d{1,3}(?:[.,]\d{3})+$/.test(it.str) && parsePriceToken(it.str) !== null);
+            const minPriceX = priceItems.length > 0 ? Math.min(...priceItems.map(p => p.x)) - 20 : 340;
+
+            // 2. Detectar frontera X entre Columna 1 (Referencia) y Columna 2 (Detalle)
+            const leftItems = items.filter(it => it.x < minPriceX);
+            let col2MinX = 135;
+            const longDescItems = leftItems.filter(it => it.str.length >= 22 && !/^\d{12,14}$/.test(it.str));
+            if (longDescItems.length > 0) {
+              const xs = longDescItems.map(it => it.x).sort((a, b) => a - b);
+              col2MinX = Math.max(70, xs[Math.floor(xs.length * 0.15)] - 12);
+            }
+
+            // 3. Agrupar precios por fila (cada fila de precios = 1 producto)
+            priceItems.sort((a, b) => b.y - a.y || a.x - b.x);
+            const priceRows = [];
+            for (const pItem of priceItems) {
+              const existing = priceRows.find(r => Math.abs(r.y - pItem.y) <= 8);
+              if (existing) {
+                existing.prices.push(pItem);
               } else {
-                rows.push({ y: item.y, cells: [item] });
+                priceRows.push({ y: pItem.y, prices: [pItem], col1: [], col2: [] });
               }
             }
 
-            for (const row of rows) {
-              row.cells.sort((a, b) => a.x - b.x);
-
-              if (col2MinX !== null) {
-                const col1Parts = [];
-                const col2Parts = [];
-                const priceParts = [];
-
-                for (const c of row.cells) {
-                  if (col3MinX !== null && c.x >= col3MinX) {
-                    priceParts.push(c.str);
-                  } else if (c.x < col2MinX) {
-                    col1Parts.push(c.str);
+            if (priceRows.length > 0) {
+              // 4. Asignar cada texto izquierdo al producto cuya fila de precios esté más cerca verticalmente
+              for (const it of leftItems) {
+                if (/^\d{12,14}$/.test(it.str)) continue; // Ignorar código EAN
+                let nearestRow = priceRows[0];
+                let bestDist = Math.abs(it.y - nearestRow.y);
+                for (let rIdx = 1; rIdx < priceRows.length; rIdx++) {
+                  const dist = Math.abs(it.y - priceRows[rIdx].y);
+                  if (dist < bestDist) {
+                    bestDist = dist;
+                    nearestRow = priceRows[rIdx];
+                  }
+                }
+                if (bestDist <= 65) {
+                  if (it.x < col2MinX) {
+                    nearestRow.col1.push(it);
                   } else {
-                    col2Parts.push(c.str);
+                    nearestRow.col2.push(it);
                   }
+                }
+              }
+
+              for (const row of priceRows) {
+                row.col1.sort((a, b) => b.y - a.y || a.x - b.x);
+                row.col2.sort((a, b) => b.y - a.y || a.x - b.x);
+                row.prices.sort((a, b) => a.x - b.x);
+
+                let orderedPrices = row.prices.map(c => c.str);
+                if (contadoColX !== null && row.prices.length >= 2) {
+                  const sortedByContadoDist = [...row.prices].sort(
+                    (a, b) => Math.abs(a.x - contadoColX) - Math.abs(b.x - contadoColX)
+                  );
+                  const contadoCell = sortedByContadoDist[0];
+                  const otherCells = row.prices.filter(c => c !== contadoCell);
+                  if (promoColX !== null && otherCells.length > 1) {
+                    otherCells.sort((a, b) => Math.abs(a.x - promoColX) - Math.abs(b.x - promoColX));
+                  }
+                  orderedPrices = [contadoCell.str, ...otherCells.map(c => c.str)];
                 }
 
-                const c1 = col1Parts.join(' ').trim();
-                const c2 = col2Parts.join(' ').trim();
-                const pr = priceParts.join(' | ').trim();
-                if (c1 || c2 || pr) {
-                  structuredLines.push([c1, c2, pr].filter(Boolean).join(' | '));
-                }
-              } else {
-                let line = '';
-                let prevEndX = null;
-                for (const c of row.cells) {
-                  if (prevEndX !== null && (c.x - prevEndX) > 16) {
-                    line += ' | ';
-                  } else if (line.length > 0) {
-                    line += ' ';
-                  }
-                  line += c.str;
-                  prevEndX = c.x + (c.str.length * 4.5);
-                }
-                structuredLines.push(line);
+                const c1 = row.col1.map(c => c.str).join(' ').trim();
+                const c2 = row.col2.map(c => c.str).join(' ').trim();
+                const pr = orderedPrices.join(' | ').trim();
+                structuredLines.push(`${c1} || ${c2} || ${pr}`);
+              }
+            } else {
+              items.sort((a, b) => b.y - a.y || a.x - b.x);
+              for (const it of items) {
+                structuredLines.push(it.str);
               }
             }
           }
@@ -1995,6 +1985,47 @@
       return ref;
     }
 
+    function extractRefAndDetailFromText(cleanLeft) {
+      const descStarters = /\b(MOTOCICLETA|MOTO\b|SCOOTER|DOBLE\s+PROP[ÓO]SITO|MODELO\s+20\d{2}|TELEVISOR|TV\b|NEVERA|CONGELADOR|NEVECON|NEVEC[ÓO]N|MINIBAR|VITRINA|LAVADORA|SECADORA|ESTUFA|CAMPANA|CUBIERTA|CALENTADOR|MICROONDAS|HORNO|AIRE\b|COLCH[ÓO]N|COLCHON|ARMARIO|CAMA\b|ARCHIVADOR|SUPER\s+COMBO|PARLANTE|TORRE\s+DE\s+SONIDO|PROYECTOR|DISPENSADOR|TALADRO|SIERRA|PISTOLA|ATORNILLADOR)\b/i;
+      const starterMatch = cleanLeft.match(descStarters);
+      if (starterMatch && starterMatch.index > 1) {
+        const candidateRef = cleanLeft.slice(0, starterMatch.index).replace(/[-–|:]+$/, '').trim();
+        const candidateDetail = cleanLeft.slice(starterMatch.index).trim();
+        if (candidateRef.length >= 2 && candidateDetail.length >= 2) {
+          return { ref: candidateRef, detalle: candidateDetail };
+        }
+      }
+
+      const tokens = cleanLeft.split(/\s+/);
+      const refTokens = [];
+      let splitIdx = 0;
+
+      for (let i = 0; i < tokens.length; i++) {
+        const tok = tokens[i];
+        const prevTok = i > 0 ? tokens[i - 1] : '';
+        const isCodeLike = /^[A-Z0-9\-\/."()+]+$/.test(tok) && (/[0-9\-]/.test(tok) || tok.length <= 6);
+        const isModelYear = /^(202[4-9]|2030)$/.test(tok);
+        const isConnector = /^(DE|CON|PARA|EN|POR|Y|A|EL|LA|LOS|LAS)$/i.test(tok);
+
+        if (i === 0) {
+          refTokens.push(tok);
+          splitIdx = 1;
+        } else if (!isConnector && !isModelYear && isCodeLike && refTokens.join(' ').length < 36) {
+          refTokens.push(tok);
+          splitIdx = i + 1;
+        } else if (i === 1 && /^[A-Z]{2,14}$/i.test(tok) && !isConnector && /^[A-Z0-9\-]+$/.test(prevTok)) {
+          refTokens.push(tok);
+          splitIdx = i + 1;
+        } else {
+          break;
+        }
+      }
+
+      const ref = refTokens.join(' ').trim();
+      const detalle = tokens.slice(splitIdx).join(' ').trim();
+      return { ref, detalle };
+    }
+
     function parseRawTextToPreview() {
       const raw = document.getElementById('rawImportText').value;
       const brand = (document.getElementById('importBrandInput').value || 'GENERAL').trim().toUpperCase();
@@ -2003,87 +2034,183 @@
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const parsedItems = [];
 
-      for (const line of lines) {
-        const upperLine = line.toUpperCase();
-        if (
-          upperLine.includes('REFERENCIA') ||
-          upperLine.includes('DESCRIPCIÓN') ||
-          upperLine.includes('DESCRIPCION') ||
-          upperLine.includes('PROMOCION') ||
-          upperLine.includes('CONTADO')
-        ) {
-          continue;
-        }
+      const isHeaderOrNoiseLine = (txt) => {
+        const u = txt.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        return (
+          u.includes('REFERENCIA') ||
+          u.includes('DESCRIPCION') ||
+          u.includes('CARACTERISTICA') ||
+          u.includes('PROMOCION') ||
+          u.includes('LISTA DE PRECIOS') ||
+          /^PAGINA\s+\d+/.test(u)
+        );
+      };
 
-        const priceMatches = line.match(/\$?\s*\d{1,3}(?:[.,]\d{3})+/g);
-        if (!priceMatches || priceMatches.length < 1) continue;
+      const hasStructuredCols = lines.some(l => l.includes(' || '));
 
-        const numericPrices = priceMatches
-          .map(p => parsePriceToken(p))
-          .filter(v => v !== null);
+      if (hasStructuredCols) {
+        let accRef = [];
+        let accDet = [];
+        let accPrices = [];
+        let seenPriceInBlock = false;
 
-        if (numericPrices.length === 0) continue;
+        const flushBlock = () => {
+          if (accPrices.length === 0) return;
+          const contado = accPrices[0];
+          const promocion = accPrices.length >= 2 ? accPrices[accPrices.length - 1] : contado;
 
-        const contado = numericPrices[0];
-        const promocion = numericPrices.length >= 2 ? numericPrices[numericPrices.length - 1] : contado;
+          let ref = cleanReferenceColumn1(accRef.join(' ').trim());
+          let detalle = accDet.join(' ').replace(/\s+/g, ' ').trim();
 
-        const firstPriceIdx = line.indexOf(priceMatches[0]);
-        const leftPart = line.substring(0, firstPriceIdx).replace(/\|+$/, '').trim();
+          if (!ref && detalle) {
+            const extracted = extractRefAndDetailFromText(detalle);
+            if (extracted.detalle) {
+              ref = extracted.ref;
+              detalle = extracted.detalle;
+            }
+          }
+          if (!ref) ref = 'SIN-REF';
+          if (!detalle || detalle.length < 2) detalle = `${brand} ${ref}`;
 
-        let ref = '';
-        let detalle = '';
+          let detectedCat = defaultCategory;
+          const dUp = `${ref} ${detalle}`.toUpperCase();
+          const motoBrands = ['SUZUKI', 'HONDA', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'];
+          if (defaultCategory === 'Motos' || motoBrands.includes(brand) || dUp.includes('MOTOCICLETA') || dUp.includes('SCOOTER') || dUp.includes('VSTROM') || dUp.includes('V-STROM') || dUp.includes('GIXXER') || dUp.includes('GSX')) {
+            detectedCat = 'Motos';
+          } else if (dUp.includes('TELEVISOR') || dUp.includes('TV ') || dUp.includes('QLED') || dUp.includes('PROYECTOR')) {
+            detectedCat = 'Televisores';
+          } else if (dUp.includes('NEVERA') || dUp.includes('CONGELADOR') || dUp.includes('NEVECON') || dUp.includes('MINIBAR') || dUp.includes('VITRINA')) {
+            detectedCat = 'Neveras y Congeladores';
+          } else if (dUp.includes('LAVADORA') || dUp.includes('SECADORA')) {
+            detectedCat = 'Lavadoras';
+          } else if (dUp.includes('ESTUFA') || dUp.includes('CAMPANA') || dUp.includes('CUBIERTA') || dUp.includes('CALENTADOR') || dUp.includes('MICROONDAS') || dUp.includes('AIRE')) {
+            detectedCat = 'Estufas y Hogar';
+          } else if (dUp.includes('COLCHON') || dUp.includes('COLCHÓN') || dUp.includes('ARMARIO') || dUp.includes('CAMA')) {
+            detectedCat = 'Colchones y Muebles';
+          }
 
-        if (leftPart.includes('|')) {
-          const cols = leftPart.split('|').map(c => c.trim()).filter(Boolean);
-          ref = cleanReferenceColumn1(cols[0] || '');
-          detalle = cols.slice(1).join(' ');
-        } else if (leftPart.includes('\t')) {
-          const cols = leftPart.split('\t').map(c => c.trim()).filter(Boolean);
-          ref = cleanReferenceColumn1(cols[0] || '');
-          detalle = cols.slice(1).join(' ');
-        } else {
-          const cleanLeft = cleanReferenceColumn1(leftPart);
-          const spaceMatch = cleanLeft.match(/^([A-Z0-9\-\/."()+]{2,22}(?:\s+[A-Z0-9\-\/."()+]{1,12})?)\s+(.+)$/i);
-          if (spaceMatch) {
-            ref = spaceMatch[1].trim();
-            detalle = spaceMatch[2].trim();
-          } else {
-            const words = cleanLeft.split(/\s+/);
-            ref = words[0] || 'SIN-REF';
-            detalle = words.slice(1).join(' ') || cleanLeft;
+          parsedItems.push({
+            id: `imp-${Date.now()}-${parsedItems.length}`,
+            ref,
+            marca: brand,
+            categoria: detectedCat,
+            detalle,
+            contado: contado,
+            promocion: promocion,
+            sourceFile: currentUploadedFileName || `Importación ${brand}`
+          });
+
+          accRef = [];
+          accDet = [];
+          accPrices = [];
+          seenPriceInBlock = false;
+        };
+
+        for (const line of lines) {
+          if (isHeaderOrNoiseLine(line)) continue;
+          const parts = line.split(' || ');
+          const c1 = (parts[0] || '').trim();
+          const c2 = (parts[1] || '').trim();
+          const pr = (parts[2] || '').trim();
+
+          const priceMatches = pr.match(/\$?\s*\d{1,3}(?:[.,]\d{3})+/g);
+          const rowPrices = priceMatches ? priceMatches.map(p => parsePriceToken(p)).filter(v => v !== null) : [];
+
+          if (seenPriceInBlock && (c1.length > 0 || rowPrices.length > 0)) {
+            flushBlock();
+          }
+
+          if (c1) accRef.push(c1);
+          if (c2) accDet.push(c2);
+          if (rowPrices.length > 0) {
+            accPrices.push(...rowPrices);
+            seenPriceInBlock = true;
           }
         }
+        flushBlock();
+      } else {
+        let pendingTextLines = [];
 
-        if (!ref) ref = 'SIN-REF';
-        if (!detalle || detalle.length < 2) detalle = `${brand} ${ref}`;
+        for (const line of lines) {
+          if (isHeaderOrNoiseLine(line)) continue;
 
-        let detectedCat = defaultCategory;
-        const dUp = detalle.toUpperCase();
-        const motoBrands = ['SUZUKI', 'HONDA', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'];
-        if (defaultCategory === 'Motos' || motoBrands.includes(brand) || dUp.includes('MOTOCICLETA') || dUp.includes('SCOOTER') || dUp.includes('VSTROM') || dUp.includes('V-STROM') || dUp.includes('GIXXER') || dUp.includes('GSX')) {
-          detectedCat = 'Motos';
-        } else if (dUp.includes('TELEVISOR') || dUp.includes('TV ') || dUp.includes('QLED') || dUp.includes('PROYECTOR')) {
-          detectedCat = 'Televisores';
-        } else if (dUp.includes('NEVERA') || dUp.includes('CONGELADOR') || dUp.includes('NEVECON') || dUp.includes('MINIBAR') || dUp.includes('VITRINA')) {
-          detectedCat = 'Neveras y Congeladores';
-        } else if (dUp.includes('LAVADORA') || dUp.includes('SECADORA')) {
-          detectedCat = 'Lavadoras';
-        } else if (dUp.includes('ESTUFA') || dUp.includes('CAMPANA') || dUp.includes('CUBIERTA') || dUp.includes('CALENTADOR') || dUp.includes('MICROONDAS') || dUp.includes('AIRE')) {
-          detectedCat = 'Estufas y Hogar';
-        } else if (dUp.includes('COLCHON') || dUp.includes('COLCHÓN') || dUp.includes('ARMARIO') || dUp.includes('CAMA')) {
-          detectedCat = 'Colchones y Muebles';
+          const priceMatches = line.match(/\$?\s*\d{1,3}(?:[.,]\d{3})+/g);
+          if (!priceMatches || priceMatches.length < 1) {
+            pendingTextLines.push(line);
+            if (pendingTextLines.length > 4) pendingTextLines.shift();
+            continue;
+          }
+
+          const numericPrices = priceMatches
+            .map(p => parsePriceToken(p))
+            .filter(v => v !== null);
+
+          if (numericPrices.length === 0) continue;
+
+          const contado = numericPrices[0];
+          const promocion = numericPrices.length >= 2 ? numericPrices[numericPrices.length - 1] : contado;
+
+          const firstPriceIdx = line.indexOf(priceMatches[0]);
+          const currentLeft = line.substring(0, firstPriceIdx).replace(/\|+$/, '').trim();
+          const combinedLeft = [...pendingTextLines, currentLeft].filter(Boolean).join(' | ');
+          pendingTextLines = [];
+
+          let ref = '';
+          let detalle = '';
+
+          if (combinedLeft.includes('|')) {
+            const cols = combinedLeft.split('|').map(c => c.trim()).filter(Boolean);
+            ref = cleanReferenceColumn1(cols[0] || '');
+            detalle = cols.slice(1).join(' ');
+            if (!detalle && ref) {
+              const extracted = extractRefAndDetailFromText(ref);
+              if (extracted.detalle) {
+                ref = extracted.ref;
+                detalle = extracted.detalle;
+              }
+            }
+          } else if (combinedLeft.includes('\t')) {
+            const cols = combinedLeft.split('\t').map(c => c.trim()).filter(Boolean);
+            ref = cleanReferenceColumn1(cols[0] || '');
+            detalle = cols.slice(1).join(' ');
+          } else {
+            const cleanLeft = cleanReferenceColumn1(combinedLeft);
+            const extracted = extractRefAndDetailFromText(cleanLeft);
+            ref = extracted.ref;
+            detalle = extracted.detalle;
+          }
+
+          if (!ref) ref = 'SIN-REF';
+          if (!detalle || detalle.length < 2) detalle = `${brand} ${ref}`;
+
+          let detectedCat = defaultCategory;
+          const dUp = `${ref} ${detalle}`.toUpperCase();
+          const motoBrands = ['SUZUKI', 'HONDA', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'];
+          if (defaultCategory === 'Motos' || motoBrands.includes(brand) || dUp.includes('MOTOCICLETA') || dUp.includes('SCOOTER') || dUp.includes('VSTROM') || dUp.includes('V-STROM') || dUp.includes('GIXXER') || dUp.includes('GSX')) {
+            detectedCat = 'Motos';
+          } else if (dUp.includes('TELEVISOR') || dUp.includes('TV ') || dUp.includes('QLED') || dUp.includes('PROYECTOR')) {
+            detectedCat = 'Televisores';
+          } else if (dUp.includes('NEVERA') || dUp.includes('CONGELADOR') || dUp.includes('NEVECON') || dUp.includes('MINIBAR') || dUp.includes('VITRINA')) {
+            detectedCat = 'Neveras y Congeladores';
+          } else if (dUp.includes('LAVADORA') || dUp.includes('SECADORA')) {
+            detectedCat = 'Lavadoras';
+          } else if (dUp.includes('ESTUFA') || dUp.includes('CAMPANA') || dUp.includes('CUBIERTA') || dUp.includes('CALENTADOR') || dUp.includes('MICROONDAS') || dUp.includes('AIRE')) {
+            detectedCat = 'Estufas y Hogar';
+          } else if (dUp.includes('COLCHON') || dUp.includes('COLCHÓN') || dUp.includes('ARMARIO') || dUp.includes('CAMA')) {
+            detectedCat = 'Colchones y Muebles';
+          }
+
+          parsedItems.push({
+            id: `imp-${Date.now()}-${parsedItems.length}`,
+            ref,
+            marca: brand,
+            categoria: detectedCat,
+            detalle,
+            contado: contado,
+            promocion: promocion,
+            sourceFile: currentUploadedFileName || `Importación ${brand}`
+          });
         }
-
-        parsedItems.push({
-          id: `imp-${Date.now()}-${parsedItems.length}`,
-          ref,
-          marca: brand,
-          categoria: detectedCat,
-          detalle,
-          contado: Math.max(contado, promocion),
-          promocion: Math.min(contado, promocion),
-          sourceFile: currentUploadedFileName || `Importación ${brand}`
-        });
       }
 
       pendingImportList = parsedItems;
@@ -2184,7 +2311,7 @@
       document.getElementById('rawImportText').value = '';
       document.getElementById('previewSection').classList.add('hidden');
       closeAdminModal();
-      showToast(`¡Catálogo actualizado con los precios de ${brand}!`, 'success');
+      showToast(`¡Lista propia actualizada con ${brand}!`, 'success');
     }
 
     function handleManualAdd(event) {
@@ -2221,7 +2348,7 @@
     }
 
     // =========================================================================
-    // 11. EXPORTACIÓN, ELIMINACIÓN DE ARCHIVO COMPLETO Y RESTAURACIÓN
+    // 11. EXPORTACIÓN Y ELIMINACIÓN DE ARCHIVO COMPLETO
     // =========================================================================
     function populateDeleteTargets() {
       const select = document.getElementById('deleteTargetSelect');
@@ -2306,7 +2433,7 @@
     }
 
     function exportCatalogCSV() {
-      const headers = ['REFERENCIA', 'MARCA', 'CATEGORIA', 'DETALLE', 'CONTADO_CREDITO', 'PROMOCION_CONTADO'];
+      const headers = ['REFERENCIA', 'MARCA', 'CATEGORIA', 'DETALLE', 'CONTADO_FINANCIAR', 'PROMOCION_CONTADO'];
       const rows = products.map(p => [
         `"${p.ref.replace(/"/g, '""')}"`,
         `"${p.marca.replace(/"/g, '""')}"`,
@@ -2321,19 +2448,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Catalogo_CEVECO_Ini25_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `Catalogo_CEVECO_25_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Catálogo exportado en CSV', 'success');
-    }
-
-    function restoreDefaultCatalog() {
-      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-      saveProducts();
-      resetAllFilters();
-      populateDeleteTargets();
-      closeAdminModal();
-      showToast('Catálogo inicial CEVECO restaurado', 'success');
     }
 
     // =========================================================================
