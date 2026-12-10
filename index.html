@@ -1874,7 +1874,9 @@
               if (u.includes('CONTADO') && !u.includes('CREDI') && it.x > 200) {
                 contadoColX = it.x;
               }
-              if ((u.includes('PROMOCION') || u.includes('ESPECIAL') || u.includes('BONO')) && it.x > 200) {
+              if (u.includes('PROMOCION') && it.x > 200) {
+                promoColX = it.x;
+              } else if (promoColX === null && (u.includes('ESPECIAL') || u.includes('BONO')) && it.x > 200) {
                 promoColX = it.x;
               }
             }
@@ -1934,16 +1936,30 @@
                 row.prices.sort((a, b) => a.x - b.x);
 
                 let orderedPrices = row.prices.map(c => c.str);
-                if (contadoColX !== null && row.prices.length >= 2) {
-                  const sortedByContadoDist = [...row.prices].sort(
-                    (a, b) => Math.abs(a.x - contadoColX) - Math.abs(b.x - contadoColX)
-                  );
-                  const contadoCell = sortedByContadoDist[0];
-                  const otherCells = row.prices.filter(c => c !== contadoCell);
-                  if (promoColX !== null && otherCells.length > 1) {
-                    otherCells.sort((a, b) => Math.abs(a.x - promoColX) - Math.abs(b.x - promoColX));
+                if (row.prices.length >= 2 && (contadoColX !== null || promoColX !== null)) {
+                  let contadoCell = null;
+                  let promoCell = null;
+
+                  if (contadoColX !== null) {
+                    contadoCell = [...row.prices].sort(
+                      (a, b) => Math.abs(a.x - contadoColX) - Math.abs(b.x - contadoColX)
+                    )[0];
                   }
-                  orderedPrices = [contadoCell.str, ...otherCells.map(c => c.str)];
+
+                  const remainingForPromo = row.prices.filter(c => c !== contadoCell);
+                  if (promoColX !== null && remainingForPromo.length > 0) {
+                    promoCell = [...remainingForPromo].sort(
+                      (a, b) => Math.abs(a.x - promoColX) - Math.abs(b.x - promoColX)
+                    )[0];
+                  } else if (remainingForPromo.length > 0) {
+                    promoCell = remainingForPromo[remainingForPromo.length - 1];
+                  }
+
+                  if (!contadoCell) {
+                    contadoCell = row.prices.find(c => c !== promoCell) || row.prices[0];
+                  }
+
+                  orderedPrices = promoCell ? [contadoCell.str, promoCell.str] : [contadoCell.str];
                 }
 
                 const c1 = row.col1.map(c => c.str).join(' ').trim();
